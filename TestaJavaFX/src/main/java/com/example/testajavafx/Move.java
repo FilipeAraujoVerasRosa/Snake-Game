@@ -4,6 +4,7 @@ import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -103,6 +104,18 @@ public class Move {
         moveDown.play();
 
     }
+//    public static void KeyMove(Node shape){
+//        if (KeyEvent.KEY_PRESSED.equals(KeyCode.UP)){
+//            Move.movementUp(shape);
+//        } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.DOWN)) {
+//            Move.movementDown(shape);
+//        } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.RIGHT)) {
+//            Move.movementRight(shape);
+//        } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.LEFT)) {
+//            Move.movementLeft(shape);
+//        }
+//
+//    }
 
 
 }

@@ -1,9 +1,12 @@
 package com.example.testajavafx;
 
+import javafx.animation.KeyValue;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -41,7 +44,17 @@ public class whateverYouWant extends Application {
                     }
         });
 
+        //  if (KeyEvent.KEY_PRESSED.equals(KeyCode.UP)){
+        //        Move.movementUp(root);
+        //    } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.DOWN)) {
+        //        Move.movementDown(root);
+        //    } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.RIGHT)) {
+        //        Move.movementRight(root);
+        //    } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.LEFT)) {
+        //        Move.movementLeft(root);
+        //    }
 
+        //}
 
 
 
