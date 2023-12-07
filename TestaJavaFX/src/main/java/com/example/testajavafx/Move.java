@@ -19,7 +19,7 @@ public class Move {
         circle.setCenterX(1.0f);
         circle.setCenterY(135.0f);
         circle.setRadius(20.0f);
-        circle.setFill(Color.BROWN);
+        circle.setFill(Color.DARKBLUE);
         circle.setStrokeWidth(20);
         return circle;
 
