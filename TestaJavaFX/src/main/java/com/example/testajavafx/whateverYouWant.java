@@ -30,14 +30,13 @@ public class whateverYouWant extends Application {
         stage.setTitle("Yo!");
         Image icon = new Image("Bird.png");
         stage.getIcons().add(icon);
-        Move.movementRight(root);
+        Move.startMovement(root);
 
 
         scene.setOnKeyPressed(e -> {
                     switch (e.getCode()) {
 
                         case UP: {
-
                             Move.movementUp(root);
                         }break;
                         case DOWN: {

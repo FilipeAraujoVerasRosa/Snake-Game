@@ -22,59 +22,85 @@ public class Move {
         circle.setFill(Color.BROWN);
         circle.setStrokeWidth(20);
         return circle;
+
+        //Rectangle rectangle = new Rectangle(0, 100, 100, 75);
+        //rectangle.setFill(Color.BLUE);
+        //rectangle.setStrokeWidth(20);
+        //return rectangle;
+
+    }
+    public static void startMovement(Node shape){
+
+        TranslateTransition startMove = new TranslateTransition();
+        startMove.setDuration(Duration.millis(3000));
+        startMove.setNode(shape);
+        startMove.setToX(650);
+        //moveLeft.setByY(shape.getLayoutY());
+        startMove.setCycleCount(50);
+        startMove.setAutoReverse(false);
+        startMove.play();
+
     }
 
     public static void movementRight (Node shape){
 
-        TranslateTransition translateTransition = new TranslateTransition();
-        translateTransition.stop();
-        translateTransition.setDuration(Duration.millis(3000));
-        translateTransition.setNode(shape);
-        translateTransition.setByX(650);
-        translateTransition.setByY(shape.getLayoutY());
-        translateTransition.setCycleCount(50);
-        translateTransition.setAutoReverse(false);
-        translateTransition.play();
+        TranslateTransition moveRight = new TranslateTransition();
+
+        moveRight.setDuration(Duration.millis(3000));
+        moveRight.setNode(shape);
+        moveRight.setFromX(shape.getTranslateX());
+        moveRight.setFromY(shape.getTranslateY());
+        moveRight.setToX(650);
+        //moveRight.setByY(shape.getLayoutY());
+        //moveRight.setByY(shape.getLayoutY());
+        moveRight.setCycleCount(50);
+        moveRight.setAutoReverse(false);
+        moveRight.play();
 
 
     }
     public static void movementLeft(Node shape){
 
-        TranslateTransition translateTransition = new TranslateTransition();
-        translateTransition.stop();
-        translateTransition.setDuration(Duration.millis(3000));
-        translateTransition.setNode(shape);
-        translateTransition.setByX(-650);
-        translateTransition.setByY(shape.getLayoutY());
-        translateTransition.setCycleCount(50);
-        translateTransition.setAutoReverse(false);
-        translateTransition.play();
+        TranslateTransition moveLeft = new TranslateTransition();
+        moveLeft.setDuration(Duration.millis(3000));
+        moveLeft.setNode(shape);
+        moveLeft.setFromX(shape.getTranslateX());
+        moveLeft.setFromY(shape.getTranslateY());
+        moveLeft.setToX(-650);
+        //moveLeft.setByY(shape.getLayoutY());
+        moveLeft.setCycleCount(50);
+        moveLeft.setAutoReverse(false);
+        moveLeft.play();
 
     }
     public static void movementUp(Node shape){
 
-        TranslateTransition translateTransition = new TranslateTransition();
-        translateTransition.stop();
-        translateTransition.setDuration(Duration.millis(3000));
-        translateTransition.setNode(shape);
-        translateTransition.setByY(-650);
-        translateTransition.setByX(shape.getLayoutX());
-        translateTransition.setCycleCount(50);
-        translateTransition.setAutoReverse(false);
-        translateTransition.play();
+        TranslateTransition moveUp = new TranslateTransition();
+        moveUp.setDuration(Duration.millis(3000));
+        moveUp.setNode(shape);
+        moveUp.setFromX(shape.getTranslateX());
+        moveUp.setFromY(shape.getTranslateY());
+        moveUp.setToY(-650);
+
+
+        //moveUp.setByX(shape.getLayoutX());
+        moveUp.setCycleCount(50);
+        moveUp.setAutoReverse(false);
+        moveUp.play();
 
     }
     public static void movementDown(Node shape){
 
-        TranslateTransition translateTransition = new TranslateTransition();
-        translateTransition.stop();
-        translateTransition.setDuration(Duration.millis(3000));
-        translateTransition.setNode(shape);
-        translateTransition.setByY(650);
-        translateTransition.setByX(shape.getLayoutX());
-        translateTransition.setCycleCount(50);
-        translateTransition.setAutoReverse(false);
-        translateTransition.play();
+        TranslateTransition moveDown = new TranslateTransition();
+        moveDown.setDuration(Duration.millis(3000));
+        moveDown.setNode(shape);
+        moveDown.setFromX(shape.getTranslateX());
+        moveDown.setFromY(shape.getTranslateY());
+        moveDown.setToY(650);
+        //moveDown.setByX(shape.getLayoutX());
+        moveDown.setCycleCount(50);
+        moveDown.setAutoReverse(false);
+        moveDown.play();
 
     }
 
