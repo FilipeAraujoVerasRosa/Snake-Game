@@ -15,8 +15,8 @@ import static javafx.scene.input.KeyEvent.*;
 
 public class Move {
 
-    public static Node createSnake (){
-        Circle circle = new Circle();
+    public static Node createSnake (){  // Here we need some other code because the snake is just a shape so far
+        Circle circle = new Circle(); //Creating a circle and playing around with different settings
         circle.setCenterX(1.0f);
         circle.setCenterY(135.0f);
         circle.setRadius(20.0f);
@@ -24,22 +24,22 @@ public class Move {
         circle.setStrokeWidth(20);
         return circle;
 
-        //Rectangle rectangle = new Rectangle(0, 100, 100, 75);
+        //Rectangle rectangle = new Rectangle(0, 100, 100, 75);  //another shape I tested with
         //rectangle.setFill(Color.BLUE);
         //rectangle.setStrokeWidth(20);
         //return rectangle;
 
     }
-    public static void startMovement(Node shape){
+    public static void startMovement(Node shape){  //This is the initial movement of the "snake"
 
         TranslateTransition startMove = new TranslateTransition();
-        startMove.setDuration(Duration.millis(3000));
-        startMove.setNode(shape);
-        startMove.setToX(650);
+        startMove.setDuration(Duration.millis(3000));       //This is for how long the transition should go on
+        startMove.setNode(shape);           //Here you say which item that should move
+        startMove.setToX(650);              //This is the point where the shape should go to
         //moveLeft.setByY(shape.getLayoutY());
-        startMove.setCycleCount(50);
-        startMove.setAutoReverse(false);
-        startMove.play();
+        //startMove.setCycleCount(50); //This is for how many cycles the snake should move. (not necessary for this but could be good to know)
+        //startMove.setAutoReverse(false); // make the shape move back again to starting position after reaching its destination. (not necessary)
+        startMove.play(); //starts the transtion
 
     }
 
@@ -49,13 +49,13 @@ public class Move {
 
         moveRight.setDuration(Duration.millis(3000));
         moveRight.setNode(shape);
-        moveRight.setFromX(shape.getTranslateX());
-        moveRight.setFromY(shape.getTranslateY());
+        moveRight.setFromX(shape.getTranslateX()); //getting the coordinates from the pont where the shape is when the button is pushed
+        moveRight.setFromY(shape.getTranslateY()); //   -"-
         moveRight.setToX(650);
         //moveRight.setByY(shape.getLayoutY());
         //moveRight.setByY(shape.getLayoutY());
-        moveRight.setCycleCount(50);
-        moveRight.setAutoReverse(false);
+        //moveRight.setCycleCount(50);
+        //moveRight.setAutoReverse(false);
         moveRight.play();
 
 
@@ -69,8 +69,8 @@ public class Move {
         moveLeft.setFromY(shape.getTranslateY());
         moveLeft.setToX(-650);
         //moveLeft.setByY(shape.getLayoutY());
-        moveLeft.setCycleCount(50);
-        moveLeft.setAutoReverse(false);
+        //moveLeft.setCycleCount(50);
+        //moveLeft.setAutoReverse(false);
         moveLeft.play();
 
     }
@@ -85,8 +85,8 @@ public class Move {
 
 
         //moveUp.setByX(shape.getLayoutX());
-        moveUp.setCycleCount(50);
-        moveUp.setAutoReverse(false);
+        //moveUp.setCycleCount(50);
+        //moveUp.setAutoReverse(false);
         moveUp.play();
 
     }
@@ -99,12 +99,12 @@ public class Move {
         moveDown.setFromY(shape.getTranslateY());
         moveDown.setToY(650);
         //moveDown.setByX(shape.getLayoutX());
-        moveDown.setCycleCount(50);
-        moveDown.setAutoReverse(false);
+        //moveDown.setCycleCount(50);
+        //moveDown.setAutoReverse(false);
         moveDown.play();
 
     }
-//    public static void KeyMove(Node shape){
+//    public static void KeyMove(Node shape){           //just testing something you can clean it away
 //        if (KeyEvent.KEY_PRESSED.equals(KeyCode.UP)){
 //            Move.movementUp(shape);
 //        } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.DOWN)) {

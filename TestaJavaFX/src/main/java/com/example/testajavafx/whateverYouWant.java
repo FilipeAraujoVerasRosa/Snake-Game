@@ -18,19 +18,20 @@ public class whateverYouWant extends Application {
 
     public void start(Stage stage) throws IOException {
 
-        Group root = new Group(Move.createSnake());
-        Scene scene = new Scene(root,600,600, Color.GREEN);
-        stage.setTitle("Yo!");
-        Image icon = new Image("Bird.png");
-        stage.getIcons().add(icon);
-        Move.startMovement(root);
+        Group root = new Group(Move.createSnake()); //calling the method "createSnake" from the class "Move"
+        Scene scene = new Scene(root,600,600, Color.GREEN); //Creatng the scene
+        stage.setTitle("Yo!"); //Setting a title (not necessary)
+        Image icon = new Image("Bird.png"); //Creating an icon image (not necessarey)
+        stage.getIcons().add(icon); //belongs to the image (not necessary)
+        Move.startMovement(root); //Calling the method "StartMovement" from class "Move".
+            // This is making the shape move from the start.
 
 
-        scene.setOnKeyPressed(e -> {
+        scene.setOnKeyPressed(e -> {        //Switch case to make the shape follow the key input
                     switch (e.getCode()) {
 
-                        case UP: {
-                            Move.movementUp(root);
+                        case UP: {                  //UP,DOWN,RIGHT,LEFT are built in Enums
+                            Move.movementUp(root); //Calling the methods in class "move" that belongs to the command
                         }break;
                         case DOWN: {
                             Move.movementDown(root);
@@ -59,8 +60,8 @@ public class whateverYouWant extends Application {
 
 
 
-        stage.setScene(scene);
-        stage.show();
+        stage.setScene(scene); // Adding the scene to the stage
+        stage.show();  // showing the stage
 
     }
 }
