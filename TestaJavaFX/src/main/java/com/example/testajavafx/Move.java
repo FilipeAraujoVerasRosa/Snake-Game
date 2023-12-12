@@ -1,17 +1,11 @@
 package com.example.testajavafx;
 
+import javafx.animation.Interpolator;
 import javafx.animation.TranslateTransition;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.scene.Node;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
-
-import static javafx.scene.input.KeyEvent.*;
 
 public class Move {
 
@@ -23,88 +17,63 @@ public class Move {
         circle.setFill(Color.DARKBLUE);
         circle.setStrokeWidth(20);
         return circle;
-
-        //Rectangle rectangle = new Rectangle(0, 100, 100, 75);  //another shape I tested with
-        //rectangle.setFill(Color.BLUE);
-        //rectangle.setStrokeWidth(20);
-        //return rectangle;
-
     }
     public static void startMovement(Node shape){  //This is the initial movement of the "snake"
 
         TranslateTransition startMove = new TranslateTransition();
-        startMove.setDuration(Duration.millis(3000));       //This is for how long the transition should go on
-        startMove.setNode(shape);           //Here you say which item that should move
-        startMove.setToX(650);              //This is the point where the shape should go to
-        //moveLeft.setByY(shape.getLayoutY());
-        //startMove.setCycleCount(50); //This is for how many cycles the snake should move. (not necessary for this but could be good to know)
-        //startMove.setAutoReverse(false); // make the shape move back again to starting position after reaching its destination. (not necessary)
-        startMove.play(); //starts the transtion
-
+        startMove.setDuration(Duration.millis(1000));        //This is for how long the transition should go on
+        startMove.setNode(shape);                               //Here you say which item that should move
+        startMove.setToX(shape.getTranslateX()+600);            //This is the point where the shape should go to
+        startMove.setInterpolator(Interpolator.LINEAR);         //makes the speed consistent throughout the transition
+        startMove.play();                                       //starts the transtion
     }
 
     public static void movementRight (Node shape){
 
         TranslateTransition moveRight = new TranslateTransition();
-
-        moveRight.setDuration(Duration.millis(3000));
+        moveRight.setDuration(Duration.millis(1000));
         moveRight.setNode(shape);
-        moveRight.setFromX(shape.getTranslateX()); //getting the coordinates from the pont where the shape is when the button is pushed
-        moveRight.setFromY(shape.getTranslateY()); //   -"-
-        moveRight.setToX(650);
-        //moveRight.setByY(shape.getLayoutY());
-        //moveRight.setByY(shape.getLayoutY());
-        //moveRight.setCycleCount(50);
-        //moveRight.setAutoReverse(false);
+        moveRight.setFromY(shape.getTranslateY());          //getting the coordinates from the Y point where the shape is when the button is pushed
+        moveRight.setToX(shape.getTranslateX()+600);        //getting the coordinates from the X point and telling it where the transition ends
+        moveRight.setInterpolator(Interpolator.LINEAR);
         moveRight.play();
-
-
     }
+
     public static void movementLeft(Node shape){
-
         TranslateTransition moveLeft = new TranslateTransition();
-        moveLeft.setDuration(Duration.millis(3000));
+        moveLeft.setDuration(Duration.millis(1000));
         moveLeft.setNode(shape);
-        moveLeft.setFromX(shape.getTranslateX());
         moveLeft.setFromY(shape.getTranslateY());
-        moveLeft.setToX(-650);
-        //moveLeft.setByY(shape.getLayoutY());
-        //moveLeft.setCycleCount(50);
-        //moveLeft.setAutoReverse(false);
+        moveLeft.setToX(shape.getTranslateX()-600);
+        moveLeft.setInterpolator(Interpolator.LINEAR);
         moveLeft.play();
-
     }
     public static void movementUp(Node shape){
-
         TranslateTransition moveUp = new TranslateTransition();
-        moveUp.setDuration(Duration.millis(3000));
+        moveUp.setDuration(Duration.millis(1000));
         moveUp.setNode(shape);
         moveUp.setFromX(shape.getTranslateX());
-        moveUp.setFromY(shape.getTranslateY());
-        moveUp.setToY(-650);
-
-
-        //moveUp.setByX(shape.getLayoutX());
-        //moveUp.setCycleCount(50);
-        //moveUp.setAutoReverse(false);
+        moveUp.setToY(shape.getTranslateY()-600);
+        moveUp.setInterpolator(Interpolator.LINEAR);
         moveUp.play();
-
     }
     public static void movementDown(Node shape){
-
         TranslateTransition moveDown = new TranslateTransition();
-        moveDown.setDuration(Duration.millis(3000));
+        moveDown.setDuration(Duration.millis(1000));
         moveDown.setNode(shape);
         moveDown.setFromX(shape.getTranslateX());
-        moveDown.setFromY(shape.getTranslateY());
-        moveDown.setToY(650);
-        //moveDown.setByX(shape.getLayoutX());
-        //moveDown.setCycleCount(50);
-        //moveDown.setAutoReverse(false);
+        moveDown.setToY(shape.getTranslateY()+600);
+        moveDown.setInterpolator(Interpolator.LINEAR);
         moveDown.play();
-
     }
-//    public static void KeyMove(Node shape){           //just testing something you can clean it away
+}
+
+
+//Rectangle rectangle = new Rectangle(0, 100, 100, 75);
+//rectangle.setFill(Color.BLUE);
+//rectangle.setStrokeWidth(20);
+//return rectangle;
+//    public static void KeyMove(Node shape){
 //        if (KeyEvent.KEY_PRESSED.equals(KeyCode.UP)){
 //            Move.movementUp(shape);
 //        } else if (KeyEvent.KEY_PRESSED.equals(KeyCode.DOWN)) {
@@ -117,5 +86,5 @@ public class Move {
 //
 //    }
 
-
-}
+////startMove.setCycleCount(50); //This is for how many cycles the snake should move. (not necessary for this but could be good to know)
+//        //startMove.setAutoReverse(false); // make the shape move back again to starting position after reaching its destination. (not necessary)
