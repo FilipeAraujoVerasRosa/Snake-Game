@@ -32,27 +32,28 @@ public class Game {
         //creates a new scene with the new layout
 
         Background.draw(gc);
-        // Calling the draw method from Wall class, passes the gc object as an argument
+        // Calling the draw method from Background (Wall) class, passes the gc object as an argument
         Food.spawnFood(gc);
         //calls the spawnFood method from the Food class, passes the gc object
-        Circle circle = Move.createSnake();
-        Move.startMovement(circle);
-        stack.getChildren().add(circle);
+        Circle circle = Move.createSnake(); //Creates a reference of type Circle with the name of circle and assigns it to the circle that comes from createSnake
+        Move.startMovement(circle); //Start the movement of the Snake (circle)
+        stack.getChildren().add(circle); // adds the snake to the stackPane(root or layout IDK they are kind of the same thing)
 
-        gameStart.setOnKeyPressed(e -> {
+
+        gameStart.setOnKeyPressed(e -> { //action event. When something is done something happens
             switch (e.getCode()) {
 
                 case UP: {
-                    Move.movementUp(circle);
+                    Move.movementUp(circle); //moves up
                 } break;
                 case DOWN: {
-                    Move.movementDown(circle);
+                    Move.movementDown(circle); // moves down
                 } break;
                 case RIGHT: {
-                    Move.movementRight(circle);
+                    Move.movementRight(circle); //moves right
                 } break;
                 case LEFT: {
-                    Move.movementLeft(circle);
+                    Move.movementLeft(circle); //moves left
                 } break;
             }
         });

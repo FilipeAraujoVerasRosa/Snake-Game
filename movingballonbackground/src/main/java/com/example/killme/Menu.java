@@ -16,7 +16,7 @@ public class Menu extends Application {
 
 
     @Override
-    public void start(Stage window){
+    public void start(Stage window) {
 
         Text start = new Text("Press button to start game");
         //creates text
@@ -42,7 +42,7 @@ public class Menu extends Application {
         window.setResizable(false);
         //we can't change the window's size
         window.setTitle("Snake Game");
-        //window's name
+        //window's name§
         window.setScene(menu);
         //adds the scene to the stage
         window.show();
