@@ -1,4 +1,4 @@
-package com.example.testingsnakebody;
+package com.example.killme;
 import javafx.scene.shape.Rectangle;
 import java.util.ArrayList;
 
