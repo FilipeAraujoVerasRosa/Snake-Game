@@ -1,0 +1,227 @@
+package com.example.killme;
+
+import javafx.animation.*;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+
+public class Game {
+
+
+
+    //over usage of static I know it is a complete mess. Please don't lambast me
+    public static Rectangle karl = new Rectangle();
+
+    private static BooleanProperty upPressed = new SimpleBooleanProperty();
+    private static BooleanProperty leftPressed = new SimpleBooleanProperty();
+    private static BooleanProperty downPressed = new SimpleBooleanProperty();
+    private static BooleanProperty rightPressed = new SimpleBooleanProperty(); //I don't really know what BooleanProperty is. "Inspired" by random code on YouTube
+    private static BooleanProperty wall = new SimpleBooleanProperty();
+    private static Rectangle kantRight = new Rectangle();
+    private static Rectangle kantLeft = new Rectangle();
+    private static Rectangle kantUp = new Rectangle();
+    private static Rectangle kantDown = new Rectangle();
+
+    public static int distance = 20;
+    public static int duration = 10;
+
+
+
+    public static void display(Stage window){
+
+        Canvas canvas = new Canvas(Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        // Creates our canvas
+        GraphicsContext gc = canvas.getGraphicsContext2D(); // Creates the object gc, so we can use it´s methods
+
+        AnchorPane stack = new AnchorPane(); //I only got the collision to work if I use a group or an AnchorPane otherwise the snake does not spawn in the grid
+        //A braver person than me can try to fix that.
+        //creates a new layout
+        stack.getChildren().add(canvas);
+        //adds the canvas
+
+        Scene gameStart = new Scene(stack, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        //creates a new scene with the new layout
+
+        Background.draw(gc);
+        // Calling the draw method from Background (Wall) class, passes the gc object as an argument
+        Food.spawnFood(gc);
+        //calls the spawnFood method from the Food class, passes the gc object
+
+        karl.setHeight(20);
+        karl.setWidth(20);
+
+
+        kantLeft.setWidth(20);
+        kantLeft.setHeight(400);
+        kantLeft.setX(0);
+        kantLeft.setY(0);
+        stack.getChildren().add(kantLeft);
+
+        kantRight.setWidth(20);
+        kantRight.setHeight(400);
+        kantRight.setX(380);
+        kantRight.setY(0);
+        stack.getChildren().add(kantRight);
+
+        kantUp.setWidth(400);
+        kantUp.setHeight(20);
+        kantUp.setX(0);
+        kantUp.setY(0);
+        stack.getChildren().add(kantUp);
+
+        kantDown.setWidth(400);
+        kantDown.setHeight(20);
+        kantDown.setX(0);
+        kantDown.setY(380);
+        stack.getChildren().add(kantDown);
+
+        karl.setFill(Color.DEEPPINK);
+
+        stack.getChildren().add(karl);
+
+
+
+        timeline.setCycleCount(Animation.INDEFINITE);
+
+        timeline.play();
+
+        gameStart.setOnKeyPressed(e -> { //action event. When something is done something happens
+            downPressed.set(false);
+            rightPressed.set(false);
+            leftPressed.set(false);
+            upPressed.set(false);
+
+            switch (e.getCode()) {
+
+                case UP: {
+                    upPressed.set(true);
+                }
+                break;
+                case DOWN: {
+                    downPressed.set(true);
+                } break;
+                case RIGHT: {
+                    rightPressed.set(true);
+                } break;
+                case LEFT: {
+                    leftPressed.set(true);
+                } break;
+            }
+        });
+
+        window.setScene(gameStart);
+        //changes the stages scene
+        window.show();
+        //shows the window
+
+    }
+
+    public static void collision () {
+
+        if (karl.getTranslateX() >= kantRight.getX()) {
+            System.out.println("collision kantRight");
+        }
+
+        if (karl.getTranslateX() <= kantLeft.getX()) {
+            System.out.println("Collision kantLeft");
+        }
+
+        if (karl.getTranslateY() <= kantUp.getY()) {
+            System.out.println("Collision kantUp");
+        }
+
+        if (karl.getTranslateY() >= kantDown.getY()) {
+            System.out.println("Collision kantDown");
+        }
+
+    }
+
+    // this part can probably be moved especially since it is static. insert Francisco meme: After all why shouldn't I? why shouldn't I make them static?
+    static Timeline timeline = new Timeline(new KeyFrame(Duration.millis(200), new EventHandler <ActionEvent>() {
+
+
+
+        public void handle(ActionEvent actionEvent) {
+
+
+
+            if (upPressed.get()) {
+
+                TranslateTransition moveUp = new TranslateTransition();
+                moveUp.setDuration(Duration.millis(duration));
+                moveUp.setNode(karl);
+                moveUp.setFromX(karl.getTranslateX());
+                moveUp.setToY(karl.getTranslateY() - distance);
+                moveUp.setInterpolator(Interpolator.LINEAR);
+                moveUp.play();
+
+
+            }
+
+            if (leftPressed.get()) {
+                TranslateTransition moveLeft = new TranslateTransition();
+                moveLeft.setDuration(Duration.millis(duration));
+                moveLeft.setNode(karl);
+                moveLeft.setFromY(karl.getTranslateY());
+                moveLeft.setToX(karl.getTranslateX() - distance);
+                moveLeft.setInterpolator(Interpolator.LINEAR);
+                moveLeft.play();
+
+            }
+
+            if (downPressed.get()) {
+
+
+                TranslateTransition moveDown = new TranslateTransition();
+                moveDown.setDuration(Duration.millis(duration));
+                moveDown.setNode(karl);
+                moveDown.setFromX(karl.getTranslateX());
+                moveDown.setToY(karl.getTranslateY() + distance);
+                moveDown.setInterpolator(Interpolator.LINEAR);
+                moveDown.play();
+            }
+
+            if(rightPressed.get()) {
+
+                TranslateTransition moveRight = new TranslateTransition();
+                moveRight.setDuration(Duration.millis(duration));
+                moveRight.setNode(karl);
+                moveRight.setFromY(karl.getTranslateY());
+                moveRight.setToX(karl.getTranslateX() + distance);
+                moveRight.setInterpolator(Interpolator.LINEAR);
+                moveRight.play();
+            }
+
+            //System.out.println(karl.getTranslateX());
+            //System.out.println(karl.getTranslateY());
+            //System.out.println(Food.foodkingkillmeX);
+            //System.out.println(Food.foodkingkillmeY);
+            collision();
+
+            if (karl.getTranslateX() == Food.foodkingkillmeX && karl.getTranslateY() == Food.foodkingkillmeY) {
+                System.out.println("Eat you godforsaken snake");
+            }
+
+
+
+        }
+
+
+
+    }));
+
+
+
+
+
+
+}
