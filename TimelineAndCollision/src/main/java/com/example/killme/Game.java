@@ -25,7 +25,13 @@ public class Game {
     private static BooleanProperty leftPressed = new SimpleBooleanProperty();
     private static BooleanProperty downPressed = new SimpleBooleanProperty();
     private static BooleanProperty rightPressed = new SimpleBooleanProperty(); //I don't really know what BooleanProperty is. "Inspired" by random code on YouTube
-    private static BooleanProperty wall = new SimpleBooleanProperty();
+//    private static BooleanProperty wall = new SimpleBooleanProperty();
+    private static BooleanProperty movementUp = new SimpleBooleanProperty();
+    private static BooleanProperty movementDown = new SimpleBooleanProperty();
+    private static BooleanProperty movementLeft = new SimpleBooleanProperty();
+    private static BooleanProperty movementRight = new SimpleBooleanProperty();
+
+
     private static Rectangle kantRight = new Rectangle();
     private static Rectangle kantLeft = new Rectangle();
     private static Rectangle kantUp = new Rectangle();
@@ -100,20 +106,49 @@ public class Game {
             leftPressed.set(false);
             upPressed.set(false);
 
+//            movementUp.set(false);
+//            movementDown.set(false);
+//            movementLeft.set(false);
+//            movementRight.set(false);
+
+
             switch (e.getCode()) {
 
                 case UP: {
-                    upPressed.set(true);
+                    if (movementDown.get()){
+                        upPressed.set(false);
+                        downPressed.set(true);
+                    } else {
+                        upPressed.set(true);
+                    }
                 }
                 break;
+
                 case DOWN: {
-                    downPressed.set(true);
+                    if (movementUp.get()) {
+                        downPressed.set(false);
+                        upPressed.set(true);
+                    } else {
+                        downPressed.set(true);
+                    }
                 } break;
+
                 case RIGHT: {
-                    rightPressed.set(true);
+                    if (movementLeft.get()){
+                        rightPressed.set(false);
+                        leftPressed.set(true);
+                    } else {
+                        rightPressed.set(true);
+                    }
                 } break;
+
                 case LEFT: {
-                    leftPressed.set(true);
+                    if (movementRight.get()){
+                        leftPressed.set(false);
+                        rightPressed.set(true);
+                    } else {
+                        leftPressed.set(true);
+                    }
                 } break;
             }
         });
@@ -163,6 +198,10 @@ public class Game {
                 moveUp.setToY(karl.getTranslateY() - distance);
                 moveUp.setInterpolator(Interpolator.LINEAR);
                 moveUp.play();
+                movementUp.set(true);
+                movementRight.set(false);
+                movementLeft.set(false);
+                movementDown.set(false);
 
 
             }
@@ -175,7 +214,10 @@ public class Game {
                 moveLeft.setToX(karl.getTranslateX() - distance);
                 moveLeft.setInterpolator(Interpolator.LINEAR);
                 moveLeft.play();
-
+                movementLeft.set(true);
+                movementUp.set(false);
+                movementRight.set(false);
+                movementDown.set(false);
             }
 
             if (downPressed.get()) {
@@ -188,6 +230,10 @@ public class Game {
                 moveDown.setToY(karl.getTranslateY() + distance);
                 moveDown.setInterpolator(Interpolator.LINEAR);
                 moveDown.play();
+                movementDown.set(true);
+                movementUp.set(false);
+                movementRight.set(false);
+                movementLeft.set(false);
             }
 
             if(rightPressed.get()) {
@@ -199,6 +245,10 @@ public class Game {
                 moveRight.setToX(karl.getTranslateX() + distance);
                 moveRight.setInterpolator(Interpolator.LINEAR);
                 moveRight.play();
+                movementRight.set(true);
+                movementUp.set(false);
+                movementLeft.set(false);
+                movementDown.set(false);
             }
 
             //System.out.println(karl.getTranslateX());
