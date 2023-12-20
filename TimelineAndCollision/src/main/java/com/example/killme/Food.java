@@ -6,8 +6,8 @@ import javafx.scene.image.Image;
 public class Food {
 
 
-    public static double foodkingkillmeX;
-    public static double foodkingkillmeY;
+    public static double foodLocationX;
+    public static double foodLocationY;
 
     public static final int SQUARE_LENGTH = Background.SCENE_LENGTH/Background.ROWS;
 
@@ -20,13 +20,13 @@ public class Food {
         double foodX = getX();
         double foodY = getY();
 
-        foodkingkillmeX = foodX * SQUARE_LENGTH;
-        foodkingkillmeY = foodY * SQUARE_LENGTH;
+        foodLocationX = foodX * SQUARE_LENGTH;
+        foodLocationY = foodY * SQUARE_LENGTH;
 
 
 
 
-        gc.drawImage(strawberryUwu,  foodkingkillmeX, foodkingkillmeY, SQUARE_LENGTH, SQUARE_LENGTH);
+        gc.drawImage(strawberryUwu, foodLocationX, foodLocationY, SQUARE_LENGTH, SQUARE_LENGTH);
 
         //draws the image using the image, two coordinates and size in terms of x and y axis
     }

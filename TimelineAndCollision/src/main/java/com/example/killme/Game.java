@@ -9,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -64,14 +63,14 @@ public class Game {
         Food.spawnFood(gc);
         //calls the spawnFood method from the Food class, passes the gc object
         Snake snake = new Snake();
-        if (karl.getTranslateX() == Food.foodkingkillmeX && karl.getTranslateY() == Food.foodkingkillmeY) {
-            System.out.println("Eat you godforsaken snake");
-            snake.grow();
-        }
+//        if (karl.getTranslateX() == Food.foodkingkillmeX && karl.getTranslateY() == Food.foodkingkillmeY) {
+//            System.out.println("Eat you godforsaken snake");
+//            snake.grow();
+//        }
 
 
 
-        for (SnakeBlock snakeBlock : snake.snakeBodyList) {
+        for (SnakePart snakeBlock : snake.snakeParts) {
             stack.getChildren().add(snakeBlock);
         }
         karl = snake.snakeHead;
@@ -193,9 +192,8 @@ public class Game {
 
     }
 
-    // this part can probably be moved especially since it is static. insert Francisco meme: After all why shouldn't I? why shouldn't I make them static?
 
-    static Timeline timeline = new Timeline(new KeyFrame(Duration.millis(200), new EventHandler <ActionEvent>() {
+    static Timeline timeline = new Timeline(new KeyFrame(Duration.millis(250), new EventHandler <ActionEvent>() {
 
         public void handle(ActionEvent actionEvent) {
             if (upPressed.get()) {
@@ -211,7 +209,7 @@ public class Game {
                 movementRight.set(false);
                 movementLeft.set(false);
                 movementDown.set(false);
-                bodyMove(Snake.snakeBodyList);
+                bodyMove(Snake.snakeParts);
 
 
             }
@@ -228,7 +226,7 @@ public class Game {
                 movementUp.set(false);
                 movementRight.set(false);
                 movementDown.set(false);
-                bodyMove(Snake.snakeBodyList);
+                bodyMove(Snake.snakeParts);
             }
 
             if (downPressed.get()) {
@@ -245,7 +243,7 @@ public class Game {
                 movementUp.set(false);
                 movementRight.set(false);
                 movementLeft.set(false);
-                bodyMove(Snake.snakeBodyList);
+                bodyMove(Snake.snakeParts);
             }
 
             if(rightPressed.get()) {
@@ -261,7 +259,7 @@ public class Game {
                 movementUp.set(false);
                 movementLeft.set(false);
                 movementDown.set(false);
-                bodyMove(Snake.snakeBodyList);
+                bodyMove(Snake.snakeParts);
             }
 
             //System.out.println(karl.getTranslateX());
@@ -270,32 +268,45 @@ public class Game {
             //System.out.println(Food.foodkingkillmeY);
             collision();
 
-            // if (karl.getTranslateX() == Food.foodkingkillmeX && karl.getTranslateY() == Food.foodkingkillmeY) {
-            //    System.out.println("Eat you godforsaken snake")
-            //    Snake.grow();
-           // }
-
-
+             if (karl.getTranslateX() == Food.foodLocationX && karl.getTranslateY() == Food.foodLocationY) {
+                System.out.println("Eat you godforsaken snake");
+//                Snake.grow();
+            }
 
         }
 
-        public static void bodyMove (ArrayList<SnakeBlock> snakeBodyList){
+        public static void bodyMove (ArrayList<SnakePart> snakeBodyList){
             TranslateTransition body = new TranslateTransition();
             int counter = 20;
             //double X = karl.getTranslateX();
             //double Y = karl.getTranslateY();
 
-//            for (int i = 1; i <= snakeBodyList.size(); i++){
-//                snakeBodyList.get(1).setTranslateX(snakeBodyList.get(0).getTranslateX());
-//                snakeBodyList.get(1).setTranslateY(snakeBodyList.get(0).getTranslateY());
+            for (int i = snakeBodyList.size() - 1; i > 0; i = i - 1) {
+
+                snakeBodyList.get(i).setTranslateY(snakeBodyList.get(i - 1).getTranslateY());
+                snakeBodyList.get(i).setTranslateX(snakeBodyList.get(i - 1).getTranslateX());
+            }
+                //snakeBodyList.get(1).setTranslateY(snakeBodyList.get(0).getTranslateY());
+                //snakeBodyList.get(1).setTranslateX(snakeBodyList.get(0).getTranslateX());
+
 //
+//            for (int i = 3; i >= 2; i--){
+//                snakeBodyList.get(i-1).setTranslateX(snakeBodyList.get(i-2).getTranslateX());
+//                snakeBodyList.get(i-1).setTranslateY(snakeBodyList.get(i-2).getTranslateY());
 //            }
 
-            for (int i = 1; i < snakeBodyList.size(); i++){
-                snakeBodyList.get(i).setTranslateY(snakeBodyList.get(i-1).getTranslateY());
-                snakeBodyList.get(i).setTranslateX(snakeBodyList.get(i-1).getTranslateX());
-
-            }
+//            for (int i = 1; i < 2; i++){
+//
+//                snakeBodyList.get(2).setTranslateY(snakeBodyList.get(1).getTranslateY());
+//                snakeBodyList.get(2).setTranslateX(snakeBodyList.get(1).getTranslateX());
+//
+//                snakeBodyList.get(1).setTranslateY(snakeBodyList.get(0).getTranslateY());
+//                snakeBodyList.get(1).setTranslateX(snakeBodyList.get(0).getTranslateX());
+//
+//
+//
+//
+//            }
 
             //for (SnakeBlock snakeblock : snakeBodyList){
             //  snakeblock.setTranslateY(Y);
@@ -303,13 +314,7 @@ public class Game {
 
             // }
 
-
-
-
         }
     }));
-
-
-
 
 }
