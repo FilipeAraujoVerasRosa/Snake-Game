@@ -13,6 +13,7 @@ public class Food {
 
     public static void spawnFood(GraphicsContext gc) {
         Image strawberryUwu = new Image("morango.png");
+
         //creates an image based on an image saved on our resources
 
 
@@ -28,6 +29,7 @@ public class Food {
 
         gc.drawImage(strawberryUwu, foodLocationX, foodLocationY, SQUARE_LENGTH, SQUARE_LENGTH);
 
+
         //draws the image using the image, two coordinates and size in terms of x and y axis
     }
 
@@ -36,6 +38,9 @@ public class Food {
     }
     public static double getY() {
         return generateCoordinate();
+    }
+    public void removeFood (Image strawberry) {
+
     }
 
 

@@ -8,7 +8,9 @@ import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -17,10 +19,11 @@ import java.util.ArrayList;
 
 public class Game {
 
-
-
     //over usage of static I know it is a complete mess. Please don't lambast me
     public static Rectangle karl = new Rectangle();
+    static Snake snake;
+    static AnchorPane stack;
+    static int counter;
 
     private static BooleanProperty upPressed = new SimpleBooleanProperty();
     private static BooleanProperty leftPressed = new SimpleBooleanProperty();
@@ -41,15 +44,18 @@ public class Game {
     public static int distance = 20;
     public static int duration = 10;
 
+    static GraphicsContext gc;
+    static Canvas canvas;
+
 
 
     public static void display(Stage window){
 
-        Canvas canvas = new Canvas(Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        canvas = new Canvas(Background.SCENE_LENGTH, Background.SCENE_LENGTH);
         // Creates our canvas
-        GraphicsContext gc = canvas.getGraphicsContext2D(); // Creates the object gc, so we can use it´s methods
+        gc = canvas.getGraphicsContext2D(); // Creates the object gc, so we can use it´s methods
 
-        AnchorPane stack = new AnchorPane(); //I only got the collision to work if I use a group or an AnchorPane otherwise the snake does not spawn in the grid
+        stack = new AnchorPane(); //I only got the collision to work if I use a group or an AnchorPane otherwise the snake does not spawn in the grid
         //A braver person than me can try to fix that.
         //creates a new layout
         stack.getChildren().add(canvas);
@@ -62,7 +68,7 @@ public class Game {
         // Calling the draw method from Background (Wall) class, passes the gc object as an argument
         Food.spawnFood(gc);
         //calls the spawnFood method from the Food class, passes the gc object
-        Snake snake = new Snake();
+        snake = new Snake();
 //        if (karl.getTranslateX() == Food.foodkingkillmeX && karl.getTranslateY() == Food.foodkingkillmeY) {
 //            System.out.println("Eat you godforsaken snake");
 //            snake.grow();
@@ -193,7 +199,7 @@ public class Game {
     }
 
 
-    static Timeline timeline = new Timeline(new KeyFrame(Duration.millis(250), new EventHandler <ActionEvent>() {
+    static Timeline timeline = new Timeline(new KeyFrame(Duration.millis(150), new EventHandler <ActionEvent>() {
 
         public void handle(ActionEvent actionEvent) {
             if (upPressed.get()) {
@@ -267,12 +273,33 @@ public class Game {
             //System.out.println(Food.foodkingkillmeX);
             //System.out.println(Food.foodkingkillmeY);
             collision();
+            eatFood();
 
-             if (karl.getTranslateX() == Food.foodLocationX && karl.getTranslateY() == Food.foodLocationY) {
+
+
+        }
+        public void snakeGrowing() {
+                counter++;
+                System.out.println(counter);
+                SnakePart newBlock = new SnakePart();
+                newBlock.setFill(Color.GREEN);
+                newBlock.setStroke(Color.BLACK);
+                newBlock.setTranslateX(snake.snakeParts.get(snake.snakeParts.size() - 1).getTranslateX());
+                newBlock.setTranslateY(snake.snakeParts.get(snake.snakeParts.size() - 1).getTranslateY());
+                snake.snakeParts.add(newBlock);
+                stack.getChildren().add(newBlock);
+                gc.clearRect(Food.foodLocationX, Food.foodLocationY, Food.foodLocationX, Food.foodLocationY);
+                Background.draw(gc);
+
+                Food.spawnFood(gc);
+
+        }
+
+        public void eatFood () {
+            if (karl.getTranslateX() == Food.foodLocationX && karl.getTranslateY() == Food.foodLocationY) {
                 System.out.println("Eat you godforsaken snake");
-//                Snake.grow();
+                snakeGrowing();
             }
-
         }
 
         public static void bodyMove (ArrayList<SnakePart> snakeBodyList){
