@@ -12,9 +12,9 @@ public class Snake {
 
     public Snake() {
 
-        this.snakeParts = new ArrayList<>();
+        snakeParts = new ArrayList<>();
         snakeHead = new SnakePart();
-        this.snakeParts.add(snakeHead);
+        snakeParts.add(snakeHead);
         snakeHead.setFill(Color.GREENYELLOW);
         snakeHead.setStroke(Color.BLACK);
         this.increment = 20;
@@ -24,32 +24,33 @@ public class Snake {
         for (int i = 0; i < 2; i++) {                                       // a for loop to create 2 new parts for the snake (snake has a head and 2 body parts)
             SnakePart newTail = new SnakePart();
             newTail.setTranslateX(snakeHead.getTranslateX() - increment);   // creates a new SnakeBlock
-            this.snakeParts.add(newTail);                                // adds the new block (from line 22) to the list
+            snakeParts.add(newTail);                                // adds the new block (from line 22) to the list
             // assigns the new block (line 22) as the snakeTail
             newTail.setFill(Color.GREEN);
             newTail.setStroke(Color.BLACK);
-            increment += 20;
+            increment += 20; // increments so new parts don't spawn on each other
         }
 
     }
 
     public static void snakeGrowing(Snake snake) {
-        counter++;
-        System.out.println(counter);
-        SnakePart newBlock = new SnakePart();
-        newBlock.setFill(Color.GREEN);
-        newBlock.setStroke(Color.BLACK);
-        newBlock.setTranslateX(snake.snakeParts.get(snake.snakeParts.size() - 1).getTranslateX());
-        newBlock.setTranslateY(snake.snakeParts.get(snake.snakeParts.size() - 1).getTranslateY());
-        snake.snakeParts.add(newBlock);
-        Game.anchor.getChildren().add(newBlock);
-        Game.gc.clearRect(Food.foodX, Food.foodY, Food.foodX, Food.foodY);
-        Background.draw();
-        Food.spawnFood();
+        counter++; // uses a global variable to increment everytime the snake gets bigger
+        System.out.println(counter); // testing so counter works
+        SnakePart snakePart = new SnakePart(); // creating a new snake part
+        snakePart.setFill(Color.GREEN);
+        snakePart.setStroke(Color.BLACK);
+        snakePart.setTranslateX(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateX()); // sets x pos to where previous snakepart is
+        snakePart.setTranslateY(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateY()); // sets y pos to where previous snakepart is
+        Snake.snakeParts.add(snakePart); //add new body part to the list
+        Game.anchor.getChildren().add(snakePart); // adds the body part to the anchorPane
+        Game.gc.clearRect(Food.foodX, Food.foodY, Food.foodX, Food.foodY); // removes previous food item and some of the background
+        Background.draw(); // previous line is why whe repaint the background here
+
+        Food.correctFoodSpawn(); // calls for new food to spawn
 
     }
 
-    public static void eatFood(Snake snake) {
+    public static void eatFood(Snake snake) { // check collision between snake head and food, if there is a collision the method snakeGrowing is called
         if (Movement.head.getTranslateX() == Food.foodX && Movement.head.getTranslateY() == Food.foodY) {
             snakeGrowing(snake);
         }

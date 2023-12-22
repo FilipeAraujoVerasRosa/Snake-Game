@@ -204,7 +204,7 @@ public class Movement {
         TranslateTransition body = new TranslateTransition();
         int counter = Background.SQUARE_LENGTH;
 
-        for (int i = snakeBodyList.size() - 1; i > 0; i = i - 1) {
+        for (int i = snakeBodyList.size() - 1; i > 0; i--) {
             snakeBodyList.get(i).setTranslateY(snakeBodyList.get(i - 1).getTranslateY());
             snakeBodyList.get(i).setTranslateX(snakeBodyList.get(i - 1).getTranslateX());
         }

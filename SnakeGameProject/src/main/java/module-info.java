@@ -4,5 +4,5 @@ module miniproject.snakegame {
 
 
     opens miniproject.snakegame to javafx.fxml;
-    exports miniproject.snakegame;
+    exports javafxwork;
 }
