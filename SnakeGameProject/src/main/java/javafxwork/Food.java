@@ -62,10 +62,9 @@ public class Food {
           foodOnSnake = false;
           foodCoordinates();
 
-          for(int i = 0; i < Snake.snakeParts.size(); i++) {
+          for (int i = 0; i < Snake.snakeParts.size(); i++) {
               if(Snake.snakeParts.get(i).getTranslateX() == Food.foodX && Snake.snakeParts.get(i).getTranslateY() == Food.foodY) {
                   foodOnSnake = true;
-                  i = Snake.snakeParts.size() - 1; //break.. does anyone know how we can exit the loop when food is on snake in a different way?
               }
           }
       } while (foodOnSnake);

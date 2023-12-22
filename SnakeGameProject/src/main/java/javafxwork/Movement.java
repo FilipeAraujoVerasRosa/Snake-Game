@@ -39,7 +39,7 @@ public class Movement {
             }
             head = snake.snakeHead;
 
-            Timeline tl = new Timeline(new KeyFrame(Duration.millis(200), new EventHandler<ActionEvent>() {
+            Timeline tl = new Timeline(new KeyFrame(Duration.millis(300), new EventHandler<ActionEvent>() {
 
                 public void handle(ActionEvent actionEvent) {
 

@@ -21,7 +21,7 @@ public class Snake {
 
 
         //Only used when spawning snake first time
-        for (int i = 0; i < 2; i++) {                                       // a for loop to create 2 new parts for the snake (snake has a head and 2 body parts)
+        for (int i = 0; i < 140; i++) {                                       // a for loop to create 2 new parts for the snake (snake has a head and 2 body parts)
             SnakePart newTail = new SnakePart();
             newTail.setTranslateX(snakeHead.getTranslateX() - increment);   // creates a new SnakeBlock
             snakeParts.add(newTail);                                // adds the new block (from line 22) to the list
@@ -36,13 +36,17 @@ public class Snake {
     public static void snakeGrowing(Snake snake) {
         counter++; // uses a global variable to increment everytime the snake gets bigger
         System.out.println(counter); // testing so counter works
+
         SnakePart snakePart = new SnakePart(); // creating a new snake part
         snakePart.setFill(Color.GREEN);
         snakePart.setStroke(Color.BLACK);
-        snakePart.setTranslateX(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateX()); // sets x pos to where previous snakepart is
-        snakePart.setTranslateY(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateY()); // sets y pos to where previous snakepart is
+
+        snakePart.setTranslateX(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateX()); // sets x pos to where previous snakepart was
+        snakePart.setTranslateY(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateY()); // sets y pos to where previous snakepart was
+
         Snake.snakeParts.add(snakePart); //add new body part to the list
         Game.anchor.getChildren().add(snakePart); // adds the body part to the anchorPane
+
         Game.gc.clearRect(Food.foodX, Food.foodY, Food.foodX, Food.foodY); // removes previous food item and some of the background
         Background.draw(); // previous line is why whe repaint the background here
 
