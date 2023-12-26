@@ -1,5 +1,6 @@
 package javafxwork;
 
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class Background {
@@ -9,27 +10,30 @@ public class Background {
     public static final int COLUMNS = 20;
     public static final int SQUARE_LENGTH = SCENE_LENGTH / ROWS;
 
-    public static void draw() {
+    Background() {}
+    //we create a background object
+    public void draw(GraphicsContext gc) {
         for (int row = 0; row < ROWS; row++) {
             for (int column = 0; column < COLUMNS; column++) {
                 //goes through every single square
                 if ((row + column) % 2 == 0){
-                    Game.gc.setFill(Color.web("69B578"));
+                    gc.setFill(Color.web("69B578"));
+                    //choose colour
 
                 } else {
-                    Game.gc.setFill(Color.web("BEB8EB"));
+                    gc.setFill(Color.web("BEB8EB"));
+                    //choose a colour
                 }
-                //chooses the respective colours to make a chess pattern
+                //uses the respective colours to make a chess pattern
 
                 if (row == 0 || column == 0 || row == ROWS - 1 || column == COLUMNS - 1) {
-                    Game.gc.setFill(Color.web("254D32"));
+                    gc.setFill(Color.web("254D32"));
+                    //chooses a colour to paint the walls
                 }
-                //chooses the colours of the walls on the corners
 
-                Game.gc.fillRect(row * SQUARE_LENGTH, column * SQUARE_LENGTH, SQUARE_LENGTH, SQUARE_LENGTH);
-                //first two values are the coordinates and how much it will paint in terms of x and y axis
-
-
+                gc.fillRect(row * SQUARE_LENGTH, column * SQUARE_LENGTH, SQUARE_LENGTH, SQUARE_LENGTH);
+                //first two values are the coordinates
+                //last two values are how much it will paint in terms of x and y
 
             }
         }

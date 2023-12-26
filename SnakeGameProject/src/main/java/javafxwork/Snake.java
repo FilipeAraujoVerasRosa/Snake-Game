@@ -1,27 +1,31 @@
 package javafxwork;
 
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 
 public class Snake {
-    public static ArrayList<SnakePart> snakeParts;
-    public static SnakePart snakeHead;
+    public ArrayList<SnakePart> snakeParts;
+    public SnakePart snakeHead;
     public int increment;
-    public static int counter;
+
+    Background background;
 
     public Snake() {
-
+        background = new Background();
         snakeParts = new ArrayList<>();
         snakeHead = new SnakePart();
         snakeParts.add(snakeHead);
         snakeHead.setFill(Color.GREENYELLOW);
         snakeHead.setStroke(Color.BLACK);
-        this.increment = 20;
+        this.increment = Background.SQUARE_LENGTH;
 
 
         //Only used when spawning snake first time
-        for (int i = 0; i < 140; i++) {                                       // a for loop to create 2 new parts for the snake (snake has a head and 2 body parts)
+        for (int i = 0; i < 2; i++) {
+            // a for loop to create 2 new parts for the snake (snake has a head and 2 body parts)
             SnakePart newTail = new SnakePart();
             newTail.setTranslateX(snakeHead.getTranslateX() - increment);   // creates a new SnakeBlock
             snakeParts.add(newTail);                                // adds the new block (from line 22) to the list
@@ -33,30 +37,36 @@ public class Snake {
 
     }
 
-    public static void snakeGrowing(Snake snake) {
-        counter++; // uses a global variable to increment everytime the snake gets bigger
-        System.out.println(counter); // testing so counter works
+    public void snakeGrowing(Snake snake, AnchorPane anchor, GraphicsContext gc) {
 
-        SnakePart snakePart = new SnakePart(); // creating a new snake part
+        SnakePart snakePart = new SnakePart();
+        // creating a new snake part
         snakePart.setFill(Color.GREEN);
         snakePart.setStroke(Color.BLACK);
 
-        snakePart.setTranslateX(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateX()); // sets x pos to where previous snakepart was
-        snakePart.setTranslateY(Snake.snakeParts.get(Snake.snakeParts.size() - 1).getTranslateY()); // sets y pos to where previous snakepart was
+        snakePart.setTranslateX(snake.snakeParts.get(snake.snakeParts.size() - 1).getTranslateX());
+        // sets x pos to where previous snakepart was
+        snakePart.setTranslateY(snake.snakeParts.get(snake.snakeParts.size() - 1).getTranslateY());
+        // sets y pos to where previous snakepart was
 
-        Snake.snakeParts.add(snakePart); //add new body part to the list
-        Game.anchor.getChildren().add(snakePart); // adds the body part to the anchorPane
+        snake.snakeParts.add(snakePart);
+        //add new body part to the list
+        anchor.getChildren().add(snakePart);
+        // adds the body part to the anchorPane
 
-        Game.gc.clearRect(Food.foodX, Food.foodY, Food.foodX, Food.foodY); // removes previous food item and some of the background
-        Background.draw(); // previous line is why whe repaint the background here
+        gc.clearRect(Food.foodX, Food.foodY, Food.foodX, Food.foodY);
+        // removes previous food item and some of the background
+        background.draw(gc);
+        // previous line is why whe repaint the background here
 
-        Food.correctFoodSpawn(); // calls for new food to spawn
+        Food.correctFoodSpawn(snake, gc);
+        // calls for new food to spawn
 
     }
 
-    public static void eatFood(Snake snake) { // check collision between snake head and food, if there is a collision the method snakeGrowing is called
-        if (Movement.head.getTranslateX() == Food.foodX && Movement.head.getTranslateY() == Food.foodY) {
-            snakeGrowing(snake);
+    public void eatFood(Snake snake, AnchorPane anchor, GraphicsContext gc) { // check collision between snake head and food, if there is a collision the method snakeGrowing is called
+        if (snake.snakeHead.getTranslateX() == Food.foodX && snake.snakeHead.getTranslateY() == Food.foodY) {
+            snakeGrowing(snake, anchor, gc);
         }
     }
 

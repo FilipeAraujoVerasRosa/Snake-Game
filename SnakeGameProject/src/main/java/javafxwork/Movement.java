@@ -3,10 +3,9 @@ package javafxwork;
 import javafx.animation.*;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.scene.Scene;
-import javafx.scene.shape.Rectangle;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -14,107 +13,105 @@ import java.util.ArrayList;
 
 public class Movement {
 
-    public static Rectangle head = new Rectangle();
-    //makes our snakes head
-
-    private static BooleanProperty upPressed = new SimpleBooleanProperty();
-    private static BooleanProperty leftPressed = new SimpleBooleanProperty();
-    private static BooleanProperty downPressed = new SimpleBooleanProperty();
-    private static BooleanProperty rightPressed = new SimpleBooleanProperty();
+    private final Snake snake;
+    public static Timeline tl;
+    private static final BooleanProperty upPressed = new SimpleBooleanProperty();
+    private static final BooleanProperty leftPressed = new SimpleBooleanProperty();
+    private static final BooleanProperty downPressed = new SimpleBooleanProperty();
+    private static final BooleanProperty rightPressed = new SimpleBooleanProperty();
     //I don't really know what BooleanProperty is. "Inspired" by random code on YouTube
     //private static BooleanProperty wall = new SimpleBooleanProperty();
-    private static BooleanProperty movementUp = new SimpleBooleanProperty();
-    private static BooleanProperty movementDown = new SimpleBooleanProperty();
-    private static BooleanProperty movementLeft = new SimpleBooleanProperty();
-    private static BooleanProperty movementRight = new SimpleBooleanProperty();
+    private static final BooleanProperty movementUp = new SimpleBooleanProperty();
+    private static final BooleanProperty movementDown = new SimpleBooleanProperty();
+    private static final BooleanProperty movementLeft = new SimpleBooleanProperty();
+    private static final BooleanProperty movementRight = new SimpleBooleanProperty();
 
     public static int distance = Background.SQUARE_LENGTH;
     public static int duration = 1;
 
-    public static void move(Stage window, Scene game){
+    Movement() {
+        snake = new Snake();
+    }
+    public void move(Stage window, Scene game, AnchorPane anchor, GraphicsContext gc) {
 
-            Snake snake = new Snake();
-            for (SnakePart snakeBlock : snake.snakeParts) {
-                Game.anchor.getChildren().add(snakeBlock);
+        for (SnakePart snakePart : snake.snakeParts) {
+            anchor.getChildren().add(snakePart);
+        }
+        //the snake is being added to the layout
+
+        tl = new Timeline(new KeyFrame(Duration.millis(200), actionEvent -> {
+
+            collision(window,anchor, gc);
+            //we call the collision method
+            selfCollision(window);
+            //we call the self collision method
+
+            if (upPressed.get()) {
+
+                TranslateTransition moveUp = new TranslateTransition();
+                moveUp.setDuration(Duration.millis(duration));
+                moveUp.setNode(snake.snakeHead);
+                moveUp.setFromX(snake.snakeHead.getTranslateX());
+                moveUp.setToY(snake.snakeHead.getTranslateY() - distance);
+                moveUp.setInterpolator(Interpolator.LINEAR);
+                moveUp.play();
+                movementUp.set(true);
+                movementRight.set(false);
+                movementLeft.set(false);
+                movementDown.set(false);
+                bodyMove(snake.snakeParts);
+
             }
-            head = snake.snakeHead;
 
-            Timeline tl = new Timeline(new KeyFrame(Duration.millis(300), new EventHandler<ActionEvent>() {
+            else if (leftPressed.get()) {
+                TranslateTransition moveLeft = new TranslateTransition();
+                moveLeft.setDuration(Duration.millis(duration));
+                moveLeft.setNode(snake.snakeHead);
+                moveLeft.setFromY(snake.snakeHead.getTranslateY());
+                moveLeft.setToX(snake.snakeHead.getTranslateX() - distance);
+                moveLeft.setInterpolator(Interpolator.LINEAR);
+                moveLeft.play();
+                movementLeft.set(true);
+                movementUp.set(false);
+                movementRight.set(false);
+                movementDown.set(false);
+                bodyMove(snake.snakeParts);
+            }
 
-                public void handle(ActionEvent actionEvent) {
+            else if (downPressed.get()) {
 
-                    if (upPressed.get()) {
+                TranslateTransition moveDown = new TranslateTransition();
+                moveDown.setDuration(Duration.millis(duration));
+                moveDown.setNode(snake.snakeHead);
+                moveDown.setFromX(snake.snakeHead.getTranslateX());
+                moveDown.setToY(snake.snakeHead.getTranslateY() + distance);
+                moveDown.setInterpolator(Interpolator.LINEAR);
+                moveDown.play();
+                movementDown.set(true);
+                movementUp.set(false);
+                movementRight.set(false);
+                movementLeft.set(false);
+                bodyMove(snake.snakeParts);
+            }
 
-                        TranslateTransition moveUp = new TranslateTransition();
-                        moveUp.setDuration(Duration.millis(duration));
-                        moveUp.setNode(head);
-                        moveUp.setFromX(head.getTranslateX());
-                        moveUp.setToY(head.getTranslateY() - distance);
-                        moveUp.setInterpolator(Interpolator.LINEAR);
-                        moveUp.play();
-                        movementUp.set(true);
-                        movementRight.set(false);
-                        movementLeft.set(false);
-                        movementDown.set(false);
-                        bodyMove(Snake.snakeParts);
+            else if (rightPressed.get()) {
 
-                    }
+                TranslateTransition moveRight = new TranslateTransition();
+                moveRight.setDuration(Duration.millis(duration));
+                moveRight.setNode(snake.snakeHead);
+                moveRight.setFromY(snake.snakeHead.getTranslateY());
+                moveRight.setToX(snake.snakeHead.getTranslateX() + distance);
+                moveRight.setInterpolator(Interpolator.LINEAR);
+                moveRight.play();
+                movementRight.set(true);
+                movementUp.set(false);
+                movementLeft.set(false);
+                movementDown.set(false);
+                bodyMove(snake.snakeParts);
 
-                    if (leftPressed.get()) {
-                        TranslateTransition moveLeft = new TranslateTransition();
-                        moveLeft.setDuration(Duration.millis(duration));
-                        moveLeft.setNode(head);
-                        moveLeft.setFromY(head.getTranslateY());
-                        moveLeft.setToX(head.getTranslateX() - distance);
-                        moveLeft.setInterpolator(Interpolator.LINEAR);
-                        moveLeft.play();
-                        movementLeft.set(true);
-                        movementUp.set(false);
-                        movementRight.set(false);
-                        movementDown.set(false);
-                        bodyMove(Snake.snakeParts);
-                    }
+            }
 
-                    if (downPressed.get()) {
-
-                        TranslateTransition moveDown = new TranslateTransition();
-                        moveDown.setDuration(Duration.millis(duration));
-                        moveDown.setNode(head);
-                        moveDown.setFromX(head.getTranslateX());
-                        moveDown.setToY(head.getTranslateY() + distance);
-                        moveDown.setInterpolator(Interpolator.LINEAR);
-                        moveDown.play();
-                        movementDown.set(true);
-                        movementUp.set(false);
-                        movementRight.set(false);
-                        movementLeft.set(false);
-                        bodyMove(Snake.snakeParts);
-                    }
-
-                    if (rightPressed.get()) {
-
-                        TranslateTransition moveRight = new TranslateTransition();
-                        moveRight.setDuration(Duration.millis(duration));
-                        moveRight.setNode(head);
-                        moveRight.setFromY(head.getTranslateY());
-                        moveRight.setToX(head.getTranslateX() + distance);
-                        moveRight.setInterpolator(Interpolator.LINEAR);
-                        moveRight.play();
-                        movementRight.set(true);
-                        movementUp.set(false);
-                        movementLeft.set(false);
-                        movementDown.set(false);
-                        bodyMove(Snake.snakeParts);
-
-                    }
-
-                    collision(window, snake);
-                    selfCollision(window);
-
-                }
-
-
-            }));
+        }));
 
             tl.setCycleCount(Animation.INDEFINITE);
             rightPressed.set(true);
@@ -177,32 +174,41 @@ public class Movement {
 
     }
 
-    public static void collision (Stage window, Snake snake) {
+    public void collision (Stage window, AnchorPane anchor, GraphicsContext gc) {
 
-        if (head.getTranslateX() >= Background.SCENE_LENGTH - Background.SQUARE_LENGTH
-           || head.getTranslateX() <= 0
-           || head.getTranslateY() >= Background.SCENE_LENGTH - Background.SQUARE_LENGTH
-           || head.getTranslateY() <= 0) {
+        if (snake.snakeHead.getTranslateX() >= Background.SCENE_LENGTH - Background.SQUARE_LENGTH
+           || snake.snakeHead.getTranslateX() <= 0
+           || snake.snakeHead.getTranslateY() >= Background.SCENE_LENGTH - Background.SQUARE_LENGTH
+           || snake.snakeHead.getTranslateY() <= 0) {
             Game.gameOver = true;
+            tl.stop();
+            downPressed.set(false);
+            rightPressed.set(false);
+            leftPressed.set(false);
+            upPressed.set(false);
             Death.death(window);
         }
-        if (head.getTranslateX() == Food.foodX && head.getTranslateY() == Food.foodY) {
-            Snake.eatFood(snake);
+        if (snake.snakeHead.getTranslateX() == Food.foodX && snake.snakeHead.getTranslateY() == Food.foodY) {
+            snake.eatFood(snake, anchor, gc);
         }
     }
-    //Ouroboros
-    public static void selfCollision(Stage window) {
-        for (int i = 4; i < Snake.snakeParts.size();i++) {
-            if (Snake.snakeParts.get(i).getTranslateX() == head.getTranslateX()
-                && Snake.snakeParts.get(i).getTranslateY() == head.getTranslateY()) {
+
+    public void selfCollision(Stage window) {
+        for (int i = 1; i < snake.snakeParts.size(); i++) {
+            if (snake.snakeParts.get(i).getTranslateX() == snake.snakeHead.getTranslateX()
+                && snake.snakeParts.get(i).getTranslateY() == snake.snakeHead.getTranslateY()) {
+                Game.gameOver = true;
+                tl.stop();
+                downPressed.set(false);
+                rightPressed.set(false);
+                leftPressed.set(false);
+                upPressed.set(false);
                 Death.death(window);
             }
         }
     }
 
-    public static void bodyMove(ArrayList<SnakePart> snakeBodyList){
-        TranslateTransition body = new TranslateTransition();
-        int counter = Background.SQUARE_LENGTH;
+    public void bodyMove(ArrayList<SnakePart> snakeBodyList){
 
         for (int i = snakeBodyList.size() - 1; i > 0; i--) {
             snakeBodyList.get(i).setTranslateY(snakeBodyList.get(i - 1).getTranslateY());

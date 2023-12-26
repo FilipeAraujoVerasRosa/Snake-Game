@@ -9,25 +9,27 @@ import javafx.stage.Stage;
 public class Game {
 
     public static boolean gameOver = false;
-    //if true you lost
-    public static GraphicsContext gc;
-    public static AnchorPane anchor;
-    public static void display(Stage window){
+    //is true if you lost
+    public static void display(Stage window) {
 
         Canvas canvas = new Canvas(Background.SCENE_LENGTH, Background.SCENE_LENGTH);
-        // Creates our canvas
-        gc = canvas.getGraphicsContext2D(); // Creates the object gc, so we can use it´s methods
+        //Creates our canvas
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        //Creates the object gc, so we can use it´s methods
 
-        anchor = new AnchorPane();
-        //I only got the collision to work if I use a group or an AnchorPane otherwise the snake does not spawn in the grid
+        AnchorPane anchor = new AnchorPane();
         //creates a new layout
+
+        Snake snake = new Snake();
+        //creates a snake object
+
         anchor.getChildren().add(canvas);
-        //adds the canvas
+        //adds the canvas to the layout
 
         Scene game = new Scene(anchor, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
         //creates a new scene with the new layout
 
-        run(window, game);
+        run(window, game, anchor, snake, gc);
         //calls run method
 
         window.setScene(game);
@@ -36,13 +38,23 @@ public class Game {
     }
 
 
-    public static void run (Stage window, Scene game){
-        Background.draw();
-        // Calling the draw method from Background (Wall) class which draws the background
-        Food.spawnFood();
-        //calls the spawnFood method from the Food class which spawns food at random places
-        Movement.move(window, game);
+    public static void run (Stage window, Scene game, AnchorPane anchor, Snake snake, GraphicsContext gc) {
+
+        Movement movement = new Movement();
+        //creates an object movement
+
+        Background background = new Background();
+        //creates an object background
+
+        background.draw(gc);
+        // Calling the draw method from Background class which draws the background
+
+        movement.move(window, game, anchor, gc);
         //calls move method that recognizes collision and moves the snake
+
+        Food.correctFoodSpawn(snake, gc);
+        //calls the spawnFood method from the Food class which spawns food at random places
+
     }
 
 }
