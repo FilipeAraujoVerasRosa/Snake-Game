@@ -3,6 +3,7 @@ package javafxwork;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -10,43 +11,62 @@ import javafx.stage.Stage;
 
 public class Menu extends Application {
 
-    public final int WINDOW_LENGTH = 400;
+    // Constant to define our Window Length and avoid magic numbers
+    public static final int WINDOW_LENGTH = 400;
 
+    //The start method is an inherited method from the Application class
+    //It is where we create the stage and add the first scene to it
     @Override
-    public void start(Stage window) {
+    public void start(Stage gameWindow) {
 
-        Text start = new Text("Press button to start game");
-        //creates text
-        start.setStyle("-fx-font: 25 TimesNewRoman;");
-        //sets the text's font and size
-        Button play = new Button("Play game");
-        //creates a button with text
-        play.setStyle("-fx-font: 30 TimesNewRoman;");
-        play.setOnAction(e-> Game.display(window));
-        //When we click button play it calls the method display from the Game class, and keeps the same stage
-        VBox vbox = new VBox(20);
-        //This is a layout that puts objects from up to down
-        vbox.setAlignment(Pos.CENTER);
-        //This center the objects
-        vbox.getChildren().addAll(start, play);
-        //adds the objects
+        // Commands four our game Window
+        // Defines the size of the window and ensures that it won't be resizable
+        gameWindow.setMinWidth(WINDOW_LENGTH);
+        gameWindow.setMinHeight(WINDOW_LENGTH);
+        gameWindow.setResizable(false);
 
-        Scene menu = new Scene(vbox, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
-        //creates a scene
+        // Adds a name to our window
+        gameWindow.setTitle("Snake Game");
 
 
-        window.setMinWidth(WINDOW_LENGTH);
-        window.setMinHeight(WINDOW_LENGTH);
-        window.setResizable(false);
-        //we can't change the window's size
-        window.setTitle("Snake Game");
-        //window's name
-        window.setScene(menu);
-        //adds the scene to the stage
-        window.show();
-        //shows the stage
+        //Commands for the elements in the Window
+        // Creates the start text, as a feedback for the user
+        Text startText = new Text("Press button to start game");
+
+        // Sets the start text's font and size
+        startText.setStyle("-fx-font: 25 TimesNewRoman;");
+
+        // Creates a button with text, which will be used to change to the actual game screen
+        Button playButton = new Button("Play game");
+
+        // Defines the font and size
+        playButton.setStyle("-fx-font: 30 TimesNewRoman;");
+
+        // Command to establish the action course
+        // After clicking on it, the button will call the display method from the Game class
+        // It passes the Stage "window" to ensure that the stage will be the same
+        playButton.setOnAction(e-> Game.displayGame(gameWindow));
+
+        // Vbox is a layout that organizes the elements in a vertical order (from up to down)
+        VBox vboxLayout = new VBox(20);
+
+        // This command will organize the elements and center them in the window
+        vboxLayout.setAlignment(Pos.CENTER);
+
+        // While this one will add the elements, already organized, in the layout
+        vboxLayout.getChildren().addAll(startText, playButton);
+
+        //Creating a new scene and adding the layout to it
+        Scene menuScene = new Scene(vboxLayout, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+
+        //These last commands will add our scene to the stage and then display it
+        gameWindow.setScene(menuScene);
+        gameWindow.show();
+
     }
 
+
+    //This method is required so that we can create a Jar file, and consequently, make an exe. file
     public static void main(String []args) {
         launch(args);
     }

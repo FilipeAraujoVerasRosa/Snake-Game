@@ -11,42 +11,53 @@ import javafx.stage.Stage;
 
 public class Death {
 
-    public static void death (Stage window){
-        //it is not working properly yet
+    // This class is responsible for creating the Death Scene
+    public static void displayDeathScene(Stage gameWindow){
 
-        System.out.println("lobster cake");
+        //Commands for the elements in the Window
+        // Creates the game over text, as a feedback for the user
+        Text gameOverText = new Text("GAME OVER");
 
-        Text start = new Text("GAME OVER");
-        //creates text
-        start.setStyle("-fx-font: 40 TimesNewRoman;");
-        //sets the text's font and size
-        start.setFill(Color.RED);
+        // Sets the text's font, size and color
+        gameOverText.setStyle("-fx-font: 40 TimesNewRoman;");
+        gameOverText.setFill(Color.RED);
+
+        // Creates the restart text, adding the font and the size too
         Text restart = new Text("Click the button to play again");
-        //creates text
-        start.setStyle("-fx-font: 25 TimesNewRoman;");
-        Button play = new Button("Play again");
-        //creates a button with text
-        play.setStyle("-fx-font: 30 TimesNewRoman;");
-        play.setOnAction(e -> {
-            System.out.println("banana");
+        gameOverText.setStyle("-fx-font: 25 TimesNewRoman;");
+
+        // Creates a button with text, which will be used to change to the new game screen
+        Button playAgainButton = new Button("Play again");
+        playAgainButton.setStyle("-fx-font: 30 TimesNewRoman;");
+
+        // Command to define what happens when the player clicks on the button
+        // Firstly, the boolean "gameOver" will reset to the 'false' value, so that
+        // the program can rerun.
+        //Then, the button will call the "displayGame" method to display the new game scene
+        // while keeping the same stage (that is, the same window)
+
+        playAgainButton.setOnAction(e -> {
             Game.gameOver = false;
 
-            Game.display(window);
+            Game.displayGame(gameWindow);
+
         });
-        //When we click button play it calls the method display from the Game class, and keeps the same stage
+
+        // Vbox is a layout that organizes the elements in a vertical order (from up to down)
         VBox vbox = new VBox(20);
-        //This is a layout that puts objects from up to down
+
+        // This command will organize the elements and center them in the window
         vbox.setAlignment(Pos.CENTER);
-        //This center the objects
-        vbox.getChildren().addAll(restart, start, play);
-        //adds the objects
 
+        // While this one will add the elements, already organized, in the layout
+        vbox.getChildren().addAll(restart, gameOverText, playAgainButton);
+
+        //Creating a new scene and adding the layout to it
         Scene replay = new Scene(vbox, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
-        //creates a scene
 
-        //we can't change the window's size
-        window.setScene(replay);
-        //adds the scene to the stage
+        //These last commands will add our scene to the stage
+        // Here, we won't have the show method, because that is required only once in the application
+        gameWindow.setScene(replay);
 
     }
 

@@ -3,8 +3,10 @@ package javafxwork;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+//This class is responsible to create and draw the food in our game
 public class Food {
 
+    // Global variables that will define the food coordinates
     public static int foodX;
     public static int foodY;
     public static final int SQUARE_LENGTH = Background.SCENE_LENGTH/Background.ROWS;
@@ -26,6 +28,12 @@ public class Food {
             //if the number is 0 or >19 than generate a new number
 
         }
+
+    }
+
+    public static void generateFoodCoordinates() {
+        foodX = generateCoordinate() * SQUARE_LENGTH;
+        foodY = generateCoordinate() * SQUARE_LENGTH;
     }
 
     public static void spawnNewFood(GraphicsContext gc) { // created this,so we have a method for spawning food without generating new coordinates
@@ -37,18 +45,13 @@ public class Food {
         }
     }
 
-    public static void foodCoordinates () { // created this for correctFoodSpawn() to get new x/y coords
-        foodX = generateCoordinate() * SQUARE_LENGTH;
-        foodY = generateCoordinate() * SQUARE_LENGTH;
-    }
-
 
     public static void correctFoodSpawn(Snake snake, GraphicsContext gc) {
         boolean foodOnSnake;
 
         do {
             foodOnSnake = false;
-            foodCoordinates();
+            generateFoodCoordinates();
 
             for (int i = 0; i < snake.getSnakeParts().size(); i++) {
                 if(snake.getSnakeParts().get(i).getTranslateX() == Food.foodX && snake.getSnakeParts().get(i).getTranslateY() == Food.foodY) {

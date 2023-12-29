@@ -5,36 +5,49 @@ import javafx.scene.paint.Color;
 
 public class Background {
 
-    public static final int SCENE_LENGTH = 400;
-    public static final int ROWS = 20;
-    public static final int COLUMNS = 20;
-    public static final int SQUARE_LENGTH = SCENE_LENGTH / ROWS;
+    // Bellow we have the constants used to create our checkered background
+    public static final int SCENE_LENGTH = 400; // Defines the size of our scene
+    public static final int ROWS = 20; // Defines the amount of rows
+    public static final int COLUMNS = 20; // Defines the amount of rows
+    public static final int SQUARE_LENGTH = SCENE_LENGTH / ROWS; // Creates the size of the squares in the scene
 
+    //Constructor
     Background() {}
-    public void draw(GraphicsContext gc) {
+
+    //Method to draw the Background in the Canvas
+    public void drawBackground(GraphicsContext gc) {
+
+        // For loops that will go through every row and column.
+        // This ensures that we will cover every square in our background
+
         for (int row = 0; row < ROWS; row++) {
             for (int column = 0; column < COLUMNS; column++) {
-                //goes through every single square
+
+                // The if statement will define how the squares will be colored.
+                // This is what makes the checkered pattern
+
                 if ((row + column) % 2 == 0){
+
+                    // This command will only define the color.
+                    // We will actually "paint" it later, with another command
                     gc.setFill(Color.web("69B578"));
 
                 } else {
+
                     gc.setFill(Color.web("BEB8EB"));
                 }
-                //chooses the respective colours to make a chess pattern
 
+                // The following if statement is used to define the color of our walls
                 if (row == 0 || column == 0 || row == ROWS - 1 || column == COLUMNS - 1) {
                     gc.setFill(Color.web("254D32"));
                 }
-                //chooses the colours of the walls on the corners
 
+                // This is the command that will "paint" each of the squares.
+                // The first two values are the coordinates, while the last ones will define
+                // what needs to be painted in terms of the x and y-axis.
                 gc.fillRect(row * SQUARE_LENGTH, column * SQUARE_LENGTH, SQUARE_LENGTH, SQUARE_LENGTH);
-                //first two values are the coordinates and how much it will paint in terms of x and y-axis
-
-
 
             }
         }
     }
-
 }

@@ -6,49 +6,57 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
+// Class responsible to run the game with all the necessary methods
 public class Game {
 
+    //Constructor
     Game() {}
 
+    // Boolean to define if the user lost the game
     public static boolean gameOver = false;
-    //if true you lost
-    public static void display(Stage window) {
 
+    //Method
+    public static void displayGame(Stage gameWindow) {
+
+        // Canvas is a 2D environment that we use to create our Graphic Interface.
+        // It is practically an image that we draw upon with the Graphics Context
         Canvas canvas = new Canvas(Background.SCENE_LENGTH, Background.SCENE_LENGTH);
-        // Creates our canvas
-        GraphicsContext gc = canvas.getGraphicsContext2D(); // Creates the object gc, so we can use it´s methods
 
-        AnchorPane anchor = new AnchorPane();
-        //I only got the collision to work if I use a group or an AnchorPane otherwise the snake does not spawn in the grid
-        //creates a new layout
+        // The graphics context is a class used to draw on the Canvas, which is what we use to have our Graphic Interface
+        GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        Snake snake = new Snake();
+        // Theis command will create a new layout to add to our canvas
+        // We decided to use this type of layout because it will help
+        // in the snake movement
+        AnchorPane anchorPane = new AnchorPane();
 
-        anchor.getChildren().add(canvas);
-        //adds the canvas
+        //This command will add our anchor pane to the canvas
+        anchorPane.getChildren().add(canvas);
 
-        Scene game = new Scene(anchor, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
-        //creates a new scene with the new layout
+        // Creating a new scene with the anchor layout and with specific measures (Scene length)
+        Scene gameScene = new Scene(anchorPane, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
 
-        run(window, game, anchor, snake, gc);
-        //calls run method
+        //This method ensure that the methods have single responsibilities
+        runGame(gameWindow, gameScene, anchorPane, gc);
 
-        window.setScene(game);
-        //changes the stages scene
+        //Changes the scene from "Menu scene" to "Game scene"
+        gameWindow.setScene(gameScene);
 
     }
 
-
-    public static void run (Stage window, Scene game, AnchorPane anchor, Snake snake, GraphicsContext gc) {
+    public static void runGame(Stage window, Scene game, AnchorPane anchor, GraphicsContext gc) {
+        Snake snake = new Snake();
         Movement movement = new Movement(snake);
         Background background = new Background();
 
-        background.draw(gc);
-        // Calling the draw method from Background (Wall) class which draws the background
-        movement.move(window, game, anchor,gc);
-        //calls move method that recognizes collision and moves the snake
+        // Calling the draw method from Background class, so that we can add it to our Graphic Interface
+        background.drawBackground(gc);
+
+        //Calling the move method that will recognize the snake movement and it's collision
+        movement.moveTheSnake(window, game, anchor,gc);
+
+        //Calls the spawn food method from the Food class, so that we can randomly spawn the food
         Food.correctFoodSpawn(snake, gc);
-        //calls the spawnFood method from the Food class which spawns food at random places
 
     }
 
