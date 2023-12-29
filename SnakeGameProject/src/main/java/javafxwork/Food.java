@@ -11,55 +11,67 @@ public class Food {
     public static int foodY;
     public static final int SQUARE_LENGTH = Background.SCENE_LENGTH/Background.ROWS;
 
+    public static int generateCoordinates() {
 
-    public static int generateCoordinate() {
         int coordinate;
-        int randomNum = (int) (Math.random() * Background.ROWS);
-        //math.random creates a random double from 0 to 1
-        //generates a random integer from 0 to 20
 
+        //Math.random will create a random double from 0 to 1
+        //Multiplying by the rows, will make the range from 0 to 20
+        int randomNum = (int) (Math.random() * Background.ROWS);
+
+        //The if statement will ensure that the coordinates are within our desired range
         if(randomNum > 0 && randomNum < SQUARE_LENGTH - 1) {
+
+            //If the conditional is met, we assign the coordinate to the random number
+            //and return this value
             coordinate = randomNum;
             return coordinate;
-            //returns the number created if it is >0 and <19 (cant be 19)
 
         } else {
-            return generateCoordinate();
-            //if the number is 0 or >19 than generate a new number
+
+            //If the condition isn't met, we call the method again
+            //This will run until the method finds an acceptable value
+            return generateCoordinates();
 
         }
-
     }
 
+    //Assigns the values for the global variables
     public static void generateFoodCoordinates() {
-        foodX = generateCoordinate() * SQUARE_LENGTH;
-        foodY = generateCoordinate() * SQUARE_LENGTH;
+        foodX = generateCoordinates() * SQUARE_LENGTH;
+        foodY = generateCoordinates() * SQUARE_LENGTH;
     }
 
-    public static void spawnNewFood(GraphicsContext gc) { // created this,so we have a method for spawning food without generating new coordinates
-        if (!Game.gameOver) {           // new coords are being created through correctFoodSpawn();
-            Image strawberryUwu = new Image("morango.png"); // so this is basically reused code from previous methods, with adjustments
+    public static void spawnNewFood(GraphicsContext gc) {
+        // As long as the game runs, the food should be spawned
+        if (!Game.gameOver) {
 
+            //Create an image with the png we added in our resources
+            Image strawberryUwu = new Image("morango.png");
+
+            //Adding the image to our canvas in the specified position (foodX, foodY)
+            // and with a square size
             gc.drawImage(strawberryUwu, foodX, foodY, SQUARE_LENGTH, SQUARE_LENGTH);
 
         }
     }
 
-
     public static void correctFoodSpawn(Snake snake, GraphicsContext gc) {
-        boolean foodOnSnake;
+        boolean foodOnSnake = false;
 
         do {
-            foodOnSnake = false;
+
+//            foodOnSnake = false;
             generateFoodCoordinates();
 
-            for (int i = 0; i < snake.getSnakeParts().size(); i++) {
-                if(snake.getSnakeParts().get(i).getTranslateX() == Food.foodX && snake.getSnakeParts().get(i).getTranslateY() == Food.foodY) {
+            for (SnakePart body: snake.getSnakeParts()) {
+
+                if(body.getTranslateX() == foodX && body.getTranslateY() == foodY) {
                     foodOnSnake = true;
                 }
             }
+
         } while (foodOnSnake);
         spawnNewFood(gc);
     }
-
 }
