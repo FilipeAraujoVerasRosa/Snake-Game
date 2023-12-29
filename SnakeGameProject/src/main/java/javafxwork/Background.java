@@ -1,4 +1,4 @@
-package com.example.killme;
+package javafxwork;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -10,7 +10,8 @@ public class Background {
     public static final int COLUMNS = 20;
     public static final int SQUARE_LENGTH = SCENE_LENGTH / ROWS;
 
-    public static void draw(GraphicsContext gc) {
+    Background() {}
+    public void draw(GraphicsContext gc) {
         for (int row = 0; row < ROWS; row++) {
             for (int column = 0; column < COLUMNS; column++) {
                 //goes through every single square
@@ -28,7 +29,7 @@ public class Background {
                 //chooses the colours of the walls on the corners
 
                 gc.fillRect(row * SQUARE_LENGTH, column * SQUARE_LENGTH, SQUARE_LENGTH, SQUARE_LENGTH);
-                //first two values are the coordinates and how much it will paint in terms of x and y axis
+                //first two values are the coordinates and how much it will paint in terms of x and y-axis
 
 
 

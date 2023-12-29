@@ -1,10 +1,9 @@
-package com.example.killme;
+package javafxwork;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -35,17 +34,20 @@ public class Menu extends Application {
         Scene menu = new Scene(vbox, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
         //creates a scene
 
+
         window.setMinWidth(WINDOW_LENGTH);
         window.setMinHeight(WINDOW_LENGTH);
         window.setResizable(false);
         //we can't change the window's size
         window.setTitle("Snake Game");
-        //window's name§
+        //window's name
         window.setScene(menu);
         //adds the scene to the stage
         window.show();
         //shows the stage
     }
 
-
+    public static void main(String []args) {
+        launch(args);
+    }
 }
