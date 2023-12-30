@@ -57,11 +57,10 @@ public class Food {
     }
 
     public static void correctFoodSpawn(Snake snake, GraphicsContext gc) {
-        boolean foodOnSnake = false;
+        boolean foodOnSnake;
 
         do {
-
-//            foodOnSnake = false;
+            foodOnSnake = false;
             generateFoodCoordinates();
 
             for (SnakePart body: snake.getSnakeParts()) {
