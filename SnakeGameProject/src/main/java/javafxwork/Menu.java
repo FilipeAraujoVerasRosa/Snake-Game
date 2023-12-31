@@ -15,23 +15,15 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-public class Menu extends Application {
+public class Menu  {
 
-    // Constant to define our Window Length and avoid magic numbers
-    public static final int WINDOW_LENGTH = 400;
 
-    //The start method is an inherited method from the Application class
-    //It is where we create the stage and add the first scene to it
-    @Override
-    public void start(Stage gameWindow) {
+
+    public static void DisplayMenu(Stage gameWindow) {
 
         ScoreBoardScreen scoreBoardScreen = new ScoreBoardScreen();
 
-        // Commands four our game Window
-        // Defines the size of the window and ensures that it won't be resizable
-        gameWindow.setMinWidth(WINDOW_LENGTH);
-        gameWindow.setMinHeight(WINDOW_LENGTH);
-        gameWindow.setResizable(false);
+
 
         // Adds a name to our window
         gameWindow.setTitle("Snake Game");
@@ -105,12 +97,7 @@ public class Menu extends Application {
 
         //These last commands will add our scene to the stage and then display it
         gameWindow.setScene(menuScene);
-        gameWindow.show();
 
-    }
 
-    //This method is required so that we can create a Jar file, and consequently, make an exe. file
-    public static void main(String []args) {
-        launch(args);
     }
 }

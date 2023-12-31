@@ -7,8 +7,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ScoreBoard {
+
+    ArrayList<Entry> entries;
     private FileReader fileReader;
-    private FileWriter fileWriter;
 
     ScoreBoard() { //this whole thing is overly complicated I will try to change it.
 
@@ -24,7 +25,7 @@ public class ScoreBoard {
 
     public void updateHighScores(ArrayList<Integer> scoresArrayList) {
         try { // someone with a brain put this in the constructor
-            fileWriter = new FileWriter("C:\\Users\\kakan\\Desktop\\alucard\\miniprojectsnake\\SnakeGameProject\\src\\main\\resources\\HighScores.txt");
+            FileWriter fileWriter = new FileWriter("C:\\Users\\kakan\\Desktop\\alucard\\miniprojectsnake\\SnakeGameProject\\src\\main\\resources\\HighScores.txt");
 
             for (int score : scoresArrayList) {
 
@@ -63,6 +64,9 @@ public class ScoreBoard {
         scoresAsString = scoresAsString.trim();
 
         String[] scores = (scoresAsString.split("\\r?\\n")); // splits at new line
+
+        git 
+
         ArrayList<Integer> integerScores = new ArrayList<Integer>(4); // *cries*
 
         for (String score : scores) {

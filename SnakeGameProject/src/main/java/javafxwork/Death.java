@@ -44,7 +44,7 @@ public class Death {
         });
 
         Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> System.out.println("I want to go to the menu :("));
+        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
         menuButton.setTranslateX(0);
         menuButton.setTranslateY(200);
 

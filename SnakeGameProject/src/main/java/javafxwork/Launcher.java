@@ -6,6 +6,8 @@ import javafx.application.Application;
 // This will be important in case we want/need to create an executable file
 public class Launcher {
     public static void main(String[]args) {
-        Application.launch(Menu.class,args);
+        Application.launch(StartScreen.class,args);
     }
+
+
 }

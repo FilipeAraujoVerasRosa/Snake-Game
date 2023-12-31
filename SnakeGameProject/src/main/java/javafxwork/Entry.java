@@ -1,10 +1,10 @@
 package javafxwork;
 
-public class Entries {
+public class Entry {
     private final String name;
     private final int score;
 
-    public Entries(String name,int score) {
+    public Entry(String name, int score) {
         this.name = name;
         this.score = score;
     }

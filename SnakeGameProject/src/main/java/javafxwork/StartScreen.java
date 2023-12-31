@@ -1,0 +1,72 @@
+package javafxwork;
+
+import javafx.application.Application;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.stage.Stage;
+
+public class StartScreen extends Application {
+
+    // Constant to define our Window Length and avoid magic numbers
+    public static final int WINDOW_LENGTH = 400;
+
+    private TextField textField;
+    public static String username;
+
+    //The start method is an inherited method from the Application class
+    //It is where we create the stage and add the first scene to it
+
+    @Override
+    public void start(Stage gameWindow) {
+        textField = new TextField();
+
+
+
+        // Commands for our game Window
+        // Defines the size of the window and ensures that it won't be resizable
+        gameWindow.setMinWidth(WINDOW_LENGTH);
+        gameWindow.setMinHeight(WINDOW_LENGTH);
+        gameWindow.setResizable(false);
+
+        VBox vboxLayout = new VBox(20);
+        Button menuButton = new Button("Menu");
+        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
+
+        Button enterNameButton = new Button("Submit username");
+
+        enterNameButton.setOnAction (e -> { username = textField.getText();
+            System.out.println(username);
+        });
+
+
+
+        vboxLayout.getChildren().add(textField);
+
+        //Defining the font size
+        Font fontObject = new Font("CourierNew",40);
+        menuButton.setFont(fontObject);
+        // This command will organize the elements and center them in the window
+
+
+
+        vboxLayout.getChildren().add(menuButton);
+        vboxLayout.setAlignment(Pos.CENTER);
+        vboxLayout.getChildren().add(enterNameButton);
+
+        //Creating a new scene and adding the layout to it
+        Scene startScene = new Scene(vboxLayout,Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+
+        gameWindow.setScene(startScene);
+        gameWindow.show();
+    }
+
+    //This method is required so that we can create a Jar file, and consequently, make an exe. file
+    public static void main(String []args) {
+        launch(args);
+    }
+
+}
