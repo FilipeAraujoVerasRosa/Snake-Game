@@ -6,6 +6,9 @@ import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -27,6 +30,8 @@ public class Movement {
     private boolean movementDown;
     private boolean  movementLeft;
     private boolean movementRight;
+    private Text score;
+    private ScoreBoard scoreBoard;
 
     // Global variables that we'll use in this class
     public static Timeline timeline;
@@ -45,6 +50,8 @@ public class Movement {
         this.movementLeft = false;
         this.movementRight = false;
 
+        this.score = new Text("0");
+        this.scoreBoard = new ScoreBoard();
     }
     public void moveTheSnake(Stage gameWindow, Scene gameScene, AnchorPane anchorPane, GraphicsContext gc) {
 
@@ -52,6 +59,13 @@ public class Movement {
         for (SnakePart snakeBlock : KarlTheSnake.getSnakeParts()) {
             anchorPane.getChildren().add(snakeBlock);
         }
+        score.setX(185);
+        score.setY(19);
+        Font karl = new Font(20);
+        score.setFont(karl);
+        score.setFill(Color.DEEPPINK);
+
+        anchorPane.getChildren().add(score);
 
         //Creating the timeline
         // It executes the code inside it every duration (300 milliseconds in our program)
@@ -243,6 +257,7 @@ public class Movement {
             // 4 - call the death method to display the death scene
             Game.gameOver = true;
             timeline.stop();
+            scoreBoard.checkScore(this.KarlTheSnake.getCounter());
             downPressed = false;
             rightPressed = false;
             leftPressed = false;
@@ -255,6 +270,9 @@ public class Movement {
         if (KarlTheSnake.getSnakeHead().getTranslateX() == Food.foodX
                 && KarlTheSnake.getSnakeHead().getTranslateY() == Food.foodY) {
             KarlTheSnake.eatFood(anchor, gc);
+            //can this call the snake-grow method?
+
+            this.score.setText(KarlTheSnake.getCounter() + "");
         }
     }
 

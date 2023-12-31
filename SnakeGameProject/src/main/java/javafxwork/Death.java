@@ -43,8 +43,15 @@ public class Death {
 
         });
 
+        Button menuButton = new Button("Menu");
+        menuButton.setOnAction(e -> System.out.println("I want to go to the menu :("));
+        menuButton.setTranslateX(0);
+        menuButton.setTranslateY(200);
+
         // Vbox is a layout that organizes the elements in a vertical order (from up to down)
         VBox vbox = new VBox(20);
+
+        vbox.getChildren().add(menuButton);
 
         // This command will organize the elements and center them in the window
         vbox.setAlignment(Pos.CENTER);

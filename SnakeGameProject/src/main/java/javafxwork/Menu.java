@@ -25,6 +25,8 @@ public class Menu extends Application {
     @Override
     public void start(Stage gameWindow) {
 
+        ScoreBoardScreen scoreBoardScreen = new ScoreBoardScreen();
+
         // Commands four our game Window
         // Defines the size of the window and ensures that it won't be resizable
         gameWindow.setMinWidth(WINDOW_LENGTH);
@@ -34,13 +36,20 @@ public class Menu extends Application {
         // Adds a name to our window
         gameWindow.setTitle("Snake Game");
 
-        //Create the pane that will allow us to add element on top off each other
+        //Create the pane that will allow us to add element on top of each other
         StackPane stackPane = new StackPane();
 
         // Creates an image reference, creates an image object, assigns them together.
         Image icon = new Image("snakeIcon.png");
         //Adds the icon to the Stage(window)
         gameWindow.getIcons().add(icon);
+
+        Button leaderboardButton = new Button("Leaderboard");
+        leaderboardButton.setOnAction(e-> scoreBoardScreen.displayScoreBoard(gameWindow));
+        leaderboardButton.setTranslateX(0);
+        leaderboardButton.setTranslateY(200);
+
+
 
         //Creates the image object that will be used as the Menu background
         Image cobra = new Image ("fakeSnake.png",550,400,true,true);
@@ -76,6 +85,8 @@ public class Menu extends Application {
 
         // Vbox is a layout that organizes the elements in a vertical order (from up to down)
         VBox vboxLayout = new VBox(20);
+
+        vboxLayout.getChildren().add(leaderboardButton);
 
         //vboxLayout.setStyle("-fx-background-color: #0D1F22;");
 

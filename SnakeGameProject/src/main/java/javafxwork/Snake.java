@@ -49,6 +49,10 @@ public class Snake {
         return snakeParts;
     }
 
+    public int getCounter() {
+        return this.counter;
+    }
+
     //Class behavior
 
     public void createSnakeBody() {
@@ -116,6 +120,7 @@ public class Snake {
         // This method checks the collision between snake head and food,
         // if there is a collision, then it will call the snakeGrowing method
 
+        //is this needed?????????
         if (this.snakeHead.getTranslateX() == Food.foodX && this.snakeHead.getTranslateY() == Food.foodY) {
             snakeGrowing(anchor, gc);
 
