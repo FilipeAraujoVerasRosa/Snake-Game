@@ -251,18 +251,7 @@ public class Movement {
            || KarlTheSnake.getSnakeHead().getTranslateY() <= 0) {
 
             //In case, it is outside the wall. Then we:
-            // 1 - change the gameOver boolean value
-            // 2 - stop the timeline
-            // 3 - set all movement booleans to 'false', to prevent issues in the next reincarnation of the snake
-            // 4 - call the death method to display the death scene
-            Game.gameOver = true;
-            timeline.stop();
-            scoreBoard.checkScore(this.KarlTheSnake.getCounter());
-            downPressed = false;
-            rightPressed = false;
-            leftPressed = false;
-            upPressed = false;
-            Death.displayDeathScene(gameWindow);
+            PerformDeathRitual(gameWindow);
         }
 
         //If statement that checks if the snake is colliding with the food
@@ -277,7 +266,7 @@ public class Movement {
     }
 
 
-    public void selfCollision(Stage window) {
+    public void selfCollision(Stage gameWindow) {
 
         // Variables to save the snake head position
         double headPositionX = KarlTheSnake.getSnakeHead().getTranslateX();
@@ -293,23 +282,34 @@ public class Movement {
 
             //If statement that checks if the snake is colliding with itself
             if (bodyPositionX == headPositionX && bodyPositionY == headPositionY) {
-
-                //Stopping the timeline to avoid having two timelines at the same time
-                Game.gameOver = true;
-
-                // Setting the gameOver boolean to 'true' so the game can rerun
-                timeline.stop();
-
-                // Setting all movement booleans to 'false', to prevent issues in the next game
-                downPressed = false;
-                rightPressed = false;
-                leftPressed = false;
-                upPressed = false;
-
-                //Calling the death method to display the death scene
-                Death.displayDeathScene(window);
+                PerformDeathRitual(gameWindow);
             }
         }
+    }
+
+    public void PerformDeathRitual(Stage gameWindow) {
+        //Stopping the timeline to avoid having two timelines at the same time
+        Game.gameOver = true;
+
+
+        // 1 - change the gameOver boolean value
+        // 2 - stop the timeline
+        // 3 - set all movement booleans to 'false', to prevent issues in the next reincarnation of the snake
+        // 4 - call the death method to display the death scene
+
+        // Setting the gameOver boolean to 'true' so the game can rerun
+        timeline.stop();
+
+        scoreBoard.checkScore(this.KarlTheSnake.getCounter());
+
+        // Setting all movement booleans to 'false', to prevent issues in the next game
+        downPressed = false;
+        rightPressed = false;
+        leftPressed = false;
+        upPressed = false;
+
+        //Calling the death method to display the death scene
+        Death.displayDeathScene(gameWindow);
     }
 
     public void bodyMove(ArrayList<SnakePart> snakeBodyList){

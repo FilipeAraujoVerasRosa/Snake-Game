@@ -11,11 +11,13 @@ import javafx.stage.Stage;
 
 public class StartScreen extends Application {
 
-    // Constant to define our Window Length and avoid magic numbers
-    public static final int WINDOW_LENGTH = 400;
+
 
     private TextField textField;
     public static String username;
+
+    // Constant to define our Window Length and avoid magic numbers
+    public static final int WINDOW_LENGTH = 400;
 
     //The start method is an inherited method from the Application class
     //It is where we create the stage and add the first scene to it
@@ -34,7 +36,7 @@ public class StartScreen extends Application {
 
         VBox vboxLayout = new VBox(20);
         Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
+        menuButton.setOnAction(e -> Menu.JúliaIsAwesome(gameWindow));
 
         Button enterNameButton = new Button("Submit username");
 

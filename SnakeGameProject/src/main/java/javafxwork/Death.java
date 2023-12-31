@@ -43,8 +43,10 @@ public class Death {
 
         });
 
+
+
         Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
+        menuButton.setOnAction(e -> Menu.JúliaIsAwesome(gameWindow));
         menuButton.setTranslateX(0);
         menuButton.setTranslateY(200);
 

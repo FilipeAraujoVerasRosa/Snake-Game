@@ -17,4 +17,9 @@ public class Entry {
         return this.score;
     }
 
+    public String toString() {
+
+        return this.name + " = " + this.getScore();
+    }
+
 }

@@ -12,24 +12,32 @@ public class ScoreBoard {
     private FileReader fileReader;
 
     ScoreBoard() { //this whole thing is overly complicated I will try to change it.
+        this.entries = new ArrayList<>();
 
-        try { //This obviously only works on my computer but I couldn't make it work with anything else
+
+        try { //This obviously only works on my computer, but I couldn't make it work with anything else
             //someone plz fix
-            fileReader = new FileReader("C:\\Users\\kakan\\Desktop\\alucard\\miniprojectsnake\\SnakeGameProject\\src\\main\\resources\\HighScores.txt");
+            fileReader = new FileReader("HighScores.txt");
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         }
-
+        getScoresArray();
 
     }
 
-    public void updateHighScores(ArrayList<Integer> scoresArrayList) {
+    public ArrayList<Entry> getEntries() {
+        return this.entries;
+    }
+
+    public void updateHighScores() {
         try { // someone with a brain put this in the constructor
-            FileWriter fileWriter = new FileWriter("C:\\Users\\kakan\\Desktop\\alucard\\miniprojectsnake\\SnakeGameProject\\src\\main\\resources\\HighScores.txt");
+            FileWriter fileWriter = new FileWriter("HighScores.txt");
 
-            for (int score : scoresArrayList) {
+            for (Entry entry : entries) {
+                String name = entry.getName();
+                int score = entry.getScore();
 
-                fileWriter.write(score + "\n");
+                fileWriter.write(name + "," + score + "\n");
 
             }
             fileWriter.close();
@@ -59,36 +67,41 @@ public class ScoreBoard {
         return scores;
     }
 
-    public ArrayList<Integer> getScoresArray() {
+    public void getScoresArray() {
         String scoresAsString = readScoreBoard();
         scoresAsString = scoresAsString.trim();
 
         String[] scores = (scoresAsString.split("\\r?\\n")); // splits at new line
 
-        git 
 
-        ArrayList<Integer> integerScores = new ArrayList<Integer>(4); // *cries*
+
+        //ArrayList<Integer> integerScores = new ArrayList<Integer>(4); // *cries*
+        String [] JBA = new String[2];
 
         for (String score : scores) {
+            JBA = score.split(",");
             if (!score.isEmpty()) {
+                int rabidDog = Integer.parseInt(JBA[1]);
+                entries.add(new Entry(JBA[0],rabidDog));
 
-                integerScores.add(Integer.parseInt(score));
+                //integerScores.add(Integer.parseInt(score));
             }
         }
-        return integerScores;
+
     }
 
     public boolean checkScore(int newScore) {
         boolean highScore = false;
 
-        ArrayList<Integer> integerScores = getScoresArray();
 
-        for (int i = 0; i < integerScores.size(); i++) { //Could probably be made into a while loop
 
-            if (newScore > integerScores.get(i)) {
+        for (int i = 0; i < entries.size(); i++) { //Could probably be made into a while loop
+            int currentScore = entries.get(i).getScore(); //Holy Fuck I love myself
+
+            if (newScore > currentScore) {
                 highScore = true;
-                integerScores.add(i, newScore);
-                updateHighScores(integerScores);
+                entries.add(i, new Entry(StartScreen.username,newScore));
+                updateHighScores();
                 break; //*GASP*
             }
         }
