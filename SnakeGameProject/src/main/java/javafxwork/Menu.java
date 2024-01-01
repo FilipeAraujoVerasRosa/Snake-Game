@@ -15,7 +15,7 @@ public class Menu  {
 
 
 
-    public static void JúliaIsAwesome(Stage gameWindow) {
+    public static void DisplayMenu(Stage gameWindow) {
 
         ScoreBoardScreen scoreBoardScreen = new ScoreBoardScreen();
 

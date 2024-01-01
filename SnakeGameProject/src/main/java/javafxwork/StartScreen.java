@@ -39,7 +39,7 @@ public class StartScreen extends Application {
 
         VBox vboxLayout = new VBox(20);
         Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> Menu.JúliaIsAwesome(gameWindow));
+        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
 
         Button enterNameButton = new Button("Submit username");
 

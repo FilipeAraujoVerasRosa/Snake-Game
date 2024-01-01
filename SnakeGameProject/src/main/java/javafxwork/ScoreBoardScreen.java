@@ -37,7 +37,7 @@ public class ScoreBoardScreen {
 
 
         Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> Menu.JúliaIsAwesome(gameWindow));
+        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
 
 
         vboxLayout.getChildren().add(menuButton);
