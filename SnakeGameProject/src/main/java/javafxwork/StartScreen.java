@@ -5,6 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -56,6 +57,11 @@ public class StartScreen extends Application {
 
         vboxLayout.getChildren().add(textFieldText);
         vboxLayout.getChildren().add(textField);
+
+        // Creates an image reference, creates an image object, assigns them together.
+        Image icon = new Image("snakeIcon.png");
+        //Adds the icon to the Stage(window)
+        gameWindow.getIcons().add(icon);
 
         //Defining the font size
         Font fontObject = new Font("CourierNew",40);

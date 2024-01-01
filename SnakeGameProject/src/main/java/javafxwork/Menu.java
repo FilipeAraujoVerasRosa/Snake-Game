@@ -27,10 +27,7 @@ public class Menu  {
         //Create the pane that will allow us to add element on top of each other
         StackPane stackPane = new StackPane();
 
-        // Creates an image reference, creates an image object, assigns them together.
-        Image icon = new Image("snakeIcon.png");
-        //Adds the icon to the Stage(window)
-        gameWindow.getIcons().add(icon);
+
 
         Button leaderboardButton = new Button("Leaderboard");
         leaderboardButton.setOnAction(e-> scoreBoardScreen.displayScoreBoard(gameWindow));

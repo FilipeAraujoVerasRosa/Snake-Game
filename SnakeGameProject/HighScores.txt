@@ -2,4 +2,6 @@ Karl,76
 Emma,62
 Emma,25
 Klara,24
-null,6
+karl,8
+karl,7
+Lance Stroll,0

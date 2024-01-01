@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class ScoreBoard {
 
     ArrayList<Entry> entries;
-    private FileReader fileReader;
+    private FileReader fileReader; //put this is readScoreBoard
 
     ScoreBoard() { //this whole thing is overly complicated I will try to change it.
         this.entries = new ArrayList<>();
@@ -76,13 +76,13 @@ public class ScoreBoard {
 
 
         //ArrayList<Integer> integerScores = new ArrayList<Integer>(4); // *cries*
-        String [] JBA = new String[2];
+        String [] NameAndScore = new String[2];
 
         for (String score : scores) {
-            JBA = score.split(",");
+            NameAndScore = score.split(",");
             if (!score.isEmpty()) {
-                int rabidDog = Integer.parseInt(JBA[1]);
-                entries.add(new Entry(JBA[0],rabidDog));
+                int intScore = Integer.parseInt(NameAndScore[1]);
+                entries.add(new Entry(NameAndScore[0],intScore));
 
                 //integerScores.add(Integer.parseInt(score));
             }
@@ -98,7 +98,7 @@ public class ScoreBoard {
         for (int i = 0; i < entries.size(); i++) { //Could probably be made into a while loop
             int currentScore = entries.get(i).getScore(); //Holy Fuck I love myself
 
-            if (newScore > currentScore) {
+            if (newScore >= currentScore) {
                 highScore = true;
                 entries.add(i, new Entry(StartScreen.username,newScore));
                 updateHighScores();
