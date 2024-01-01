@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class StartScreen extends Application {
@@ -24,9 +25,11 @@ public class StartScreen extends Application {
 
     @Override
     public void start(Stage gameWindow) {
-        textField = new TextField();
+        textField = new TextField("<Username>");
+        textField.setMaxWidth(150);
+        textField.setAlignment(Pos.CENTER);
 
-
+        Text textFieldText = new Text("Enter your Username");
 
         // Commands for our game Window
         // Defines the size of the window and ensures that it won't be resizable
@@ -40,12 +43,18 @@ public class StartScreen extends Application {
 
         Button enterNameButton = new Button("Submit username");
 
-        enterNameButton.setOnAction (e -> { username = textField.getText();
-            System.out.println(username);
+        enterNameButton.setOnAction (e -> {
+            if (!textField.getText().contains(",")) {
+                username = textField.getText();
+                textFieldText.setText("Your entered Username is: " + username);
+                System.out.println(username);
+            } else {
+                textFieldText.setText("Commas are prohibited in Usernames");
+            }
         });
 
 
-
+        vboxLayout.getChildren().add(textFieldText);
         vboxLayout.getChildren().add(textField);
 
         //Defining the font size
@@ -55,9 +64,10 @@ public class StartScreen extends Application {
 
 
 
+        vboxLayout.getChildren().add(enterNameButton);
         vboxLayout.getChildren().add(menuButton);
         vboxLayout.setAlignment(Pos.CENTER);
-        vboxLayout.getChildren().add(enterNameButton);
+
 
         //Creating a new scene and adding the layout to it
         Scene startScene = new Scene(vboxLayout,Background.SCENE_LENGTH, Background.SCENE_LENGTH);

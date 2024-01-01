@@ -1,5 +1,6 @@
 package javafxwork;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
@@ -34,12 +35,13 @@ public class ScoreBoardScreen {
 
         vboxLayout.getChildren().addAll(header,score1,score2,score3,score4,score5);
 
+
         Button menuButton = new Button("Menu");
         menuButton.setOnAction(e -> Menu.JúliaIsAwesome(gameWindow));
-        menuButton.setTranslateX(0);
-        menuButton.setTranslateY(200);
+
 
         vboxLayout.getChildren().add(menuButton);
+        vboxLayout.setAlignment(Pos.CENTER);
 
 
 
