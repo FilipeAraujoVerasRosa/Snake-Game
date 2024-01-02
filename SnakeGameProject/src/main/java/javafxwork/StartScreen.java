@@ -11,11 +11,13 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+//This class is responsible for creating the game stage
+// and the starting scene of our game
 public class StartScreen extends Application {
 
-
-
-    private TextField textField;
+    //Global variable. In this case it is global
+    // because we use it in other classes such as
+    // the Scoreboard class
     public static String username;
 
     // Constant to define our Window Length and avoid magic numbers
@@ -23,12 +25,13 @@ public class StartScreen extends Application {
 
     //The start method is an inherited method from the Application class
     //It is where we create the stage and add the first scene to it
-
     @Override
     public void start(Stage gameWindow) {
-        textField = new TextField("<Username>");
-        textField.setMaxWidth(150);
-        textField.setAlignment(Pos.CENTER);
+
+        //Creating a text field to prompt the user
+        TextField usernameTextField = new TextField("<Username>");
+        usernameTextField.setMaxWidth(150);
+        usernameTextField.setAlignment(Pos.CENTER);
 
         Text textFieldText = new Text("Enter your Username");
 
@@ -38,25 +41,32 @@ public class StartScreen extends Application {
         gameWindow.setMinHeight(WINDOW_LENGTH);
         gameWindow.setResizable(false);
 
-        VBox vboxLayout = new VBox(20);
+        // Creating the Menu Button
         Button menuButton = new Button("Menu");
         menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
-
         Button enterNameButton = new Button("Submit username");
 
+
+        //Action course after the player adds their username
         enterNameButton.setOnAction (e -> {
-            if (!textField.getText().contains(",")) {
-                username = textField.getText();
-                textFieldText.setText("Your entered Username is: " + username);
-                System.out.println(username);
-            } else {
+
+            //Preventing the user to add names with commas
+            if (usernameTextField.getText().contains(",")) {
                 textFieldText.setText("Commas are prohibited in Usernames");
+
+            } else {
+                username = usernameTextField.getText();
+                textFieldText.setText("Your entered Username is: " + username);
+
             }
         });
 
+        //Creating the layout for this scene
+        VBox vboxLayout = new VBox(20);
 
+        //Adding the username prompt to the layout
         vboxLayout.getChildren().add(textFieldText);
-        vboxLayout.getChildren().add(textField);
+        vboxLayout.getChildren().add(usernameTextField);
 
         // Creates an image reference, creates an image object, assigns them together.
         Image icon = new Image("snakeIcon.png");
@@ -66,18 +76,16 @@ public class StartScreen extends Application {
         //Defining the font size
         Font fontObject = new Font("CourierNew",40);
         menuButton.setFont(fontObject);
-        // This command will organize the elements and center them in the window
 
-
-
+        // This command will add the elements to the layout and center them in the window
         vboxLayout.getChildren().add(enterNameButton);
         vboxLayout.getChildren().add(menuButton);
         vboxLayout.setAlignment(Pos.CENTER);
 
-
         //Creating a new scene and adding the layout to it
         Scene startScene = new Scene(vboxLayout,Background.SCENE_LENGTH, Background.SCENE_LENGTH);
 
+        //Adding the scene to the stage and showing it to the player
         gameWindow.setScene(startScene);
         gameWindow.show();
     }

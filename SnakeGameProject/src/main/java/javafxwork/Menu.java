@@ -11,14 +11,16 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+//This class is responsible for the Menu Scene in our game
 public class Menu  {
 
-
-
+    //Method to display the Menu scene in our stage
     public static void DisplayMenu(Stage gameWindow) {
 
-        ScoreBoardScreen scoreBoardScreen = new ScoreBoardScreen();
+        //Creating the Scoreboard
+        ScoreboardScreen scoreBoardScreen = new ScoreboardScreen();
 
+        //Setting the gameOver boolean so that the user can start the game
         Game.gameOver = false;
 
         // Adds a name to our window
@@ -27,14 +29,11 @@ public class Menu  {
         //Create the pane that will allow us to add element on top of each other
         StackPane stackPane = new StackPane();
 
-
-
-        Button leaderboardButton = new Button("Leaderboard");
-        leaderboardButton.setOnAction(e-> scoreBoardScreen.displayScoreBoard(gameWindow));
-        leaderboardButton.setTranslateX(0);
-        leaderboardButton.setTranslateY(200);
-
-
+        //Adding a button that will lead the user to the Leaderboard
+        Button scoreboardButton = new Button("Scoreboard");
+        scoreboardButton.setOnAction(e-> scoreBoardScreen.displayScoreboard(gameWindow));
+        scoreboardButton.setTranslateX(0);
+        scoreboardButton.setTranslateY(200);
 
         //Creates the image object that will be used as the Menu background
         Image cobra = new Image ("fakeSnake.png",550,400,true,true);
@@ -71,9 +70,8 @@ public class Menu  {
         // Vbox is a layout that organizes the elements in a vertical order (from up to down)
         VBox vboxLayout = new VBox(20);
 
-        vboxLayout.getChildren().add(leaderboardButton);
-
-        //vboxLayout.setStyle("-fx-background-color: #0D1F22;");
+        //Adding the score board to the layout
+        vboxLayout.getChildren().add(scoreboardButton);
 
         // This command will organize the elements and center them in the window
         vboxLayout.setAlignment(Pos.CENTER);
@@ -90,7 +88,6 @@ public class Menu  {
 
         //These last commands will add our scene to the stage and then display it
         gameWindow.setScene(menuScene);
-
 
     }
 }

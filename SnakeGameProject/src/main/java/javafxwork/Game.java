@@ -56,7 +56,7 @@ public class Game {
         movement.moveTheSnake(window, game, anchor,gc);
 
         //Calls the spawn food method from the Food class, so that we can randomly spawn the food
-        Food.correctFoodSpawn(snake, gc);
+        Food.spawnFood(snake, gc);
 
     }
 

@@ -21,9 +21,12 @@ public class Movement {
     //Attributes
     private final Snake KarlTheSnake;
 
-    //Booleans that will be used for our movement
-    // They were inspired by a code on YouTube.
-    //BooleanProperty makes the movement less sluggish than normal booleans IDK why
+    //Booleans that will be used for our movement.
+    //They were inspired by a code on YouTube.
+    //The difference is that their code uses Boolean Property,
+    // while ours uses primitive booleans.
+    // We chose to change it, because we believe it will be easier
+    // and have less space complexity
     private final BooleanProperty upPressed;
     private final BooleanProperty leftPressed;
     private final BooleanProperty downPressed;
@@ -33,7 +36,7 @@ public class Movement {
     private final BooleanProperty  movementLeft;
     private final BooleanProperty movementRight;
     private final Text score;
-    private final ScoreBoard scoreBoard;
+    private final Scoreboard scoreBoard;
 
     // Global variables that we'll use in this class
     public static Timeline timeline;
@@ -53,7 +56,7 @@ public class Movement {
         this.movementRight = new SimpleBooleanProperty();
 
         this.score = new Text("0");
-        this.scoreBoard = new ScoreBoard();
+        this.scoreBoard = new Scoreboard();
     }
     public void moveTheSnake(Stage gameWindow, Scene gameScene, AnchorPane anchorPane, GraphicsContext gc) {
 
@@ -61,12 +64,13 @@ public class Movement {
         for (SnakePart snakeBlock : KarlTheSnake.getSnakeParts()) {
             anchorPane.getChildren().add(snakeBlock);
         }
+
+        //Commands to add the score feedback
         score.setX(185);
         score.setY(19);
-        Font karl = new Font(20);
-        score.setFont(karl);
+        Font scoreFont = new Font(20);
+        score.setFont(scoreFont);
         score.setFill(Color.DEEPPINK);
-
         anchorPane.getChildren().add(score);
 
         //Creating the timeline
@@ -260,13 +264,11 @@ public class Movement {
         // In case it does, then we call the "eatFood" method from Snake class
         if (KarlTheSnake.getSnakeHead().getTranslateX() == Food.foodX
                 && KarlTheSnake.getSnakeHead().getTranslateY() == Food.foodY) {
-            KarlTheSnake.eatFood(anchor, gc);
-            //can this call the snake-grow method?
+            KarlTheSnake.snakeGrowing(anchor, gc);
 
             this.score.setText(KarlTheSnake.getCounter() + "");
         }
     }
-
 
     public void selfCollision(Stage gameWindow) {
 
@@ -293,7 +295,6 @@ public class Movement {
         //Stopping the timeline to avoid having two timelines at the same time
         Game.gameOver = true;
 
-
         // 1 - change the gameOver boolean value
         // 2 - stop the timeline
         // 3 - set all movement booleans to 'false', to prevent issues in the next reincarnation of the snake
@@ -302,7 +303,10 @@ public class Movement {
         // Setting the gameOver boolean to 'true' so the game can rerun
         timeline.stop();
 
-        scoreBoard.checkScore(this.KarlTheSnake.getCounter());
+        //Command to check the user's score
+        // and adds it to the scoreboard in
+        // their respective position
+        scoreBoard.checkScorePosition(this.KarlTheSnake.getCounter());
 
         // Setting all movement booleans to 'false', to prevent issues in the next game
         downPressed.set(false);

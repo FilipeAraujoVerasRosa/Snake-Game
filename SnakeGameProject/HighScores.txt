@@ -6,8 +6,11 @@ Cho'gath,35
 Emma,25
 Klara,24
 null,16
+Julia,12
+Balthazar,10
 karl,8
 karl,7
+Julia,5
 Anna Skeppstedt,2
 Anna Skeppstedt,1
 Cho'gath,1

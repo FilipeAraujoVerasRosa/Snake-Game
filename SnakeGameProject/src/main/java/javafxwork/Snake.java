@@ -112,19 +112,8 @@ public class Snake {
         background.drawBackground(gc);
 
         //Spawning the new food
-        Food.correctFoodSpawn(this, gc);
+        Food.spawnFood(this, gc);
 
-    }
-
-    public void eatFood(AnchorPane anchor, GraphicsContext gc) {
-        // This method checks the collision between snake head and food,
-        // if there is a collision, then it will call the snakeGrowing method
-
-        //is this needed?????????
-        if (this.snakeHead.getTranslateX() == Food.foodX && this.snakeHead.getTranslateY() == Food.foodY) {
-            snakeGrowing(anchor, gc);
-
-        }
     }
 }
 

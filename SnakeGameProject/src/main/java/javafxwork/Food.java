@@ -42,21 +42,21 @@ public class Food {
         foodY = generateCoordinates() * SQUARE_LENGTH;
     }
 
-    public static void spawnNewFood(GraphicsContext gc) {
+    public static void drawNewFood(GraphicsContext gc) {
         // As long as the game runs, the food should be spawned
         if (!Game.gameOver) {
 
             //Create an image with the png we added in our resources
-            Image strawberryUwu = new Image("morango.png");
+            Image strawberry = new Image("morango.png");
 
             //Adding the image to our canvas in the specified position (foodX, foodY)
             // and with a square size
-            gc.drawImage(strawberryUwu, foodX, foodY, SQUARE_LENGTH, SQUARE_LENGTH);
+            gc.drawImage(strawberry, foodX, foodY, SQUARE_LENGTH, SQUARE_LENGTH);
 
         }
     }
 
-    public static void correctFoodSpawn(Snake snake, GraphicsContext gc) {
+    public static void spawnFood(Snake snake, GraphicsContext gc) {
         boolean foodOnSnake;
 
         do {
@@ -71,6 +71,6 @@ public class Food {
             }
 
         } while (foodOnSnake);
-        spawnNewFood(gc);
+        drawNewFood(gc);
     }
 }

@@ -35,7 +35,6 @@ public class Death {
         // the program can rerun.
         //Then, the button will call the "displayGame" method to display the new game scene
         // while keeping the same stage (that is, the same window)
-
         playAgainButton.setOnAction(e -> {
             Game.gameOver = false;
 
@@ -43,8 +42,7 @@ public class Death {
 
         });
 
-
-
+        //Creating a menu button, so that the user has more choices in the game
         Button menuButton = new Button("Menu");
         menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
         menuButton.setTranslateX(0);
@@ -69,5 +67,4 @@ public class Death {
         gameWindow.setScene(replay);
 
     }
-
 }

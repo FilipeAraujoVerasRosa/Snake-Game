@@ -1,14 +1,20 @@
 package javafxwork;
 
-public class Entry {
+//This class is responsible to retain the information from the users
+//The information will be used later in the Scoreboard
+public class ScoreboardEntry {
+
+    //Attributes
     private final String name;
     private final int score;
 
-    public Entry(String name, int score) {
+    //Constructor
+    public ScoreboardEntry(String name, int score) {
         this.name = name;
         this.score = score;
     }
 
+    //Getter methods
     public String getName() {
         return this.name;
     }
@@ -17,9 +23,9 @@ public class Entry {
         return this.score;
     }
 
+    //toString method
     public String toString() {
 
         return this.name + " = " + this.getScore();
     }
-
 }
