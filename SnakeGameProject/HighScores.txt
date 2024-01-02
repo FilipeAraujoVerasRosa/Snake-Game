@@ -10,11 +10,18 @@ Julia,12
 Balthazar,10
 karl,8
 karl,7
+null,5
 Julia,5
 Anna Skeppstedt,2
 Anna Skeppstedt,1
 Cho'gath,1
 Cho'gath,1
+null,0
+null,0
+null,0
+null,0
+null,0
+null,0
 orm,0
 orm,0
 Cho'gath,0

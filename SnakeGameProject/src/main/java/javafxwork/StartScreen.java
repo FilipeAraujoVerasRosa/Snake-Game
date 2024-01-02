@@ -6,6 +6,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -27,27 +29,58 @@ public class StartScreen extends Application {
     //It is where we create the stage and add the first scene to it
     @Override
     public void start(Stage gameWindow) {
-
-        //Creating a text field to prompt the user
-        TextField usernameTextField = new TextField("<Username>");
-        usernameTextField.setMaxWidth(150);
-        usernameTextField.setAlignment(Pos.CENTER);
-
-        Text textFieldText = new Text("Enter your Username");
-
-        // Commands for our game Window
+        // Commands for our game Window --------------------------------------------------------------------------------
         // Defines the size of the window and ensures that it won't be resizable
         gameWindow.setMinWidth(WINDOW_LENGTH);
         gameWindow.setMinHeight(WINDOW_LENGTH);
         gameWindow.setResizable(false);
 
-        // Creating the Menu Button
+        // Adds a name to our window
+        gameWindow.setTitle("Snake Game");
+
+        //Commands for the window's icon -------------------------------------------------------------------------------
+        // Creates an image reference, creates an image object, assigns them together.
+        Image icon = new Image("snakeIcon.png");
+        //Adds the icon to the Stage(window)
+        gameWindow.getIcons().add(icon);
+
+        //Commands for our background  ---------------------------------------------------------------------------------
+
+        //Creating the pane that will allow us to add our background for the Start Screen
+        StackPane stackPane = new StackPane();
+
+        //Creates the image object that will be used as the background
+        Image startBackGround = new Image("background.jpg");
+        ImageView imageView = new ImageView(startBackGround);
+
+        //Commands for the other elements in the scene -----------------------------------------------------------------
+
+        //Creating the layout for this scene to add other elements
+        VBox vboxLayout = new VBox(20);
+        vboxLayout.setAlignment(Pos.CENTER);
+
+        //Creating a text field to prompt the user
+        TextField usernameTextField = new TextField("<Username>");
+
+        //Setting the username text field font and alignment
+        Font fontObject = new Font("TimesNewRoman",20);
+        usernameTextField.setFont(fontObject);
+        usernameTextField.setMaxWidth(150);
+        Text textFieldText = new Text("Enter your Username");
+
+        // Creating the Menu button
         Button menuButton = new Button("Menu");
+
+        //Setting the menu button size and font
+        menuButton.setMaxWidth(150);
+        menuButton.setFont(fontObject);
         menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
+
+        //Creating the enter name button
         Button enterNameButton = new Button("Submit username");
+        enterNameButton.setMaxWidth(150);
 
-
-        //Action course after the player adds their username
+        //Action course for enterName button
         enterNameButton.setOnAction (e -> {
 
             //Preventing the user to add names with commas
@@ -61,29 +94,17 @@ public class StartScreen extends Application {
             }
         });
 
-        //Creating the layout for this scene
-        VBox vboxLayout = new VBox(20);
-
         //Adding the username prompt to the layout
-        vboxLayout.getChildren().add(textFieldText);
-        vboxLayout.getChildren().add(usernameTextField);
+        vboxLayout.getChildren().addAll(textFieldText, usernameTextField);
 
-        // Creates an image reference, creates an image object, assigns them together.
-        Image icon = new Image("snakeIcon.png");
-        //Adds the icon to the Stage(window)
-        gameWindow.getIcons().add(icon);
+        // Adding the elements to the layout and center them in the window
+        vboxLayout.getChildren().addAll(enterNameButton, menuButton);
 
-        //Defining the font size
-        Font fontObject = new Font("CourierNew",40);
-        menuButton.setFont(fontObject);
+        //Adding the elements on top of the background
+        stackPane.getChildren().addAll(imageView,vboxLayout);
 
-        // This command will add the elements to the layout and center them in the window
-        vboxLayout.getChildren().add(enterNameButton);
-        vboxLayout.getChildren().add(menuButton);
-        vboxLayout.setAlignment(Pos.CENTER);
-
-        //Creating a new scene and adding the layout to it
-        Scene startScene = new Scene(vboxLayout,Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        //Creating a new scene and adding the stack pane to it
+        Scene startScene = new Scene(stackPane,Background.SCENE_LENGTH, Background.SCENE_LENGTH);
 
         //Adding the scene to the stage and showing it to the player
         gameWindow.setScene(startScene);

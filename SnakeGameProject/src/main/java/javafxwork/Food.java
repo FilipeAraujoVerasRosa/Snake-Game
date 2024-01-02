@@ -47,7 +47,7 @@ public class Food {
         if (!Game.gameOver) {
 
             //Create an image with the png we added in our resources
-            Image strawberry = new Image("morango.png");
+            Image strawberry = new Image("strawberry.png");
 
             //Adding the image to our canvas in the specified position (foodX, foodY)
             // and with a square size
