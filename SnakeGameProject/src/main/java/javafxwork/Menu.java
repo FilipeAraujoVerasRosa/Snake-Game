@@ -19,7 +19,7 @@ public class Menu  {
 
         ScoreBoardScreen scoreBoardScreen = new ScoreBoardScreen();
 
-
+        Game.gameOver = false;
 
         // Adds a name to our window
         gameWindow.setTitle("Snake Game");

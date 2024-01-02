@@ -1,6 +1,8 @@
 package javafxwork;
 
 import javafx.animation.*;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -21,17 +23,17 @@ public class Movement {
 
     //Booleans that will be used for our movement
     // They were inspired by a code on YouTube.
-    // However, they used boolean property and we opted to use just booleans.
-    private boolean upPressed;
-    private boolean leftPressed;
-    private boolean downPressed;
-    private boolean rightPressed;
-    private boolean movementUp;
-    private boolean movementDown;
-    private boolean  movementLeft;
-    private boolean movementRight;
-    private Text score;
-    private ScoreBoard scoreBoard;
+    //BooleanProperty makes the movement less sluggish than normal booleans IDK why
+    private final BooleanProperty upPressed;
+    private final BooleanProperty leftPressed;
+    private final BooleanProperty downPressed;
+    private final BooleanProperty rightPressed;
+    private final BooleanProperty movementUp;
+    private final BooleanProperty movementDown;
+    private final BooleanProperty  movementLeft;
+    private final BooleanProperty movementRight;
+    private final Text score;
+    private final ScoreBoard scoreBoard;
 
     // Global variables that we'll use in this class
     public static Timeline timeline;
@@ -41,14 +43,14 @@ public class Movement {
     Movement (Snake snake) {
         this.KarlTheSnake = snake;
 
-        this.upPressed = false;
-        this.leftPressed = false;
-        this.downPressed = false;
-        this.rightPressed = false;
-        this.movementUp = false;
-        this.movementDown = false;
-        this.movementLeft = false;
-        this.movementRight = false;
+        this.upPressed = new SimpleBooleanProperty();
+        this.leftPressed = new SimpleBooleanProperty();
+        this.downPressed = new SimpleBooleanProperty();
+        this.rightPressed = new SimpleBooleanProperty();
+        this.movementUp = new SimpleBooleanProperty();
+        this.movementDown = new SimpleBooleanProperty();
+        this.movementLeft = new SimpleBooleanProperty();
+        this.movementRight = new SimpleBooleanProperty();
 
         this.score = new Text("0");
         this.scoreBoard = new ScoreBoard();
@@ -84,7 +86,7 @@ public class Movement {
 
                 //This if statement will make the up-movement value 'true'
                 // and other directions, 'false'
-                if (upPressed) {
+                if (upPressed.get()) {
 
                     // The following commands will define the coordinates change.
                     // That is, to where and how long the snake should move
@@ -97,17 +99,17 @@ public class Movement {
                     moveUp.play();
 
                     //Changing the booleans value
-                    movementUp = true;
-                    movementRight = false;
-                    movementLeft = false;
-                    movementDown = false;
+                    movementUp.set(true);
+                    movementRight.set(false);
+                    movementLeft.set(false);
+                    movementDown.set(false);
                     bodyMove(KarlTheSnake.getSnakeParts());
 
                 }
 
                 //The following if statement have the same logic as the previously explained
                 //The difference between them is that the booleans will change based on pressed direction
-                else if (leftPressed) {
+                else if (leftPressed.get()) {
                     TranslateTransition moveLeft = new TranslateTransition();
                     moveLeft.setDuration(Duration.millis(movementDuration));
                     moveLeft.setNode(KarlTheSnake.getSnakeHead());
@@ -115,14 +117,14 @@ public class Movement {
                     moveLeft.setToX(KarlTheSnake.getSnakeHead().getTranslateX() - distance);
                     moveLeft.setInterpolator(Interpolator.LINEAR);
                     moveLeft.play();
-                    movementLeft = true;
-                    movementUp = false;
-                    movementRight = false;
-                    movementDown = false;
+                    movementLeft.set(true);
+                    movementUp.set(false);
+                    movementRight.set(false);
+                    movementDown.set(false);
                     bodyMove(KarlTheSnake.getSnakeParts());
                 }
 
-                else if (downPressed) {
+                else if (downPressed.get()) {
 
                     TranslateTransition moveDown = new TranslateTransition();
                     moveDown.setDuration(Duration.millis(movementDuration));
@@ -131,14 +133,14 @@ public class Movement {
                     moveDown.setToY(KarlTheSnake.getSnakeHead().getTranslateY() + distance);
                     moveDown.setInterpolator(Interpolator.LINEAR);
                     moveDown.play();
-                    movementDown = true;
-                    movementUp = false;
-                    movementRight = false;
-                    movementLeft = false;
+                    movementDown.set(true);
+                    movementUp.set(false);
+                    movementRight.set(false);
+                    movementLeft.set(false);
                     bodyMove(KarlTheSnake.getSnakeParts());
                 }
 
-                else if (rightPressed) {
+                else if (rightPressed.get()) {
 
                     TranslateTransition moveRight = new TranslateTransition();
                     moveRight.setDuration(Duration.millis(movementDuration));
@@ -147,10 +149,10 @@ public class Movement {
                     moveRight.setToX(KarlTheSnake.getSnakeHead().getTranslateX() + distance);
                     moveRight.setInterpolator(Interpolator.LINEAR);
                     moveRight.play();
-                    movementRight = true;
-                    movementUp = false;
-                    movementLeft = false;
-                    movementDown = false;
+                    movementRight.set(true);
+                    movementUp.set(false);
+                    movementLeft.set(false);
+                    movementDown.set(false);
                     bodyMove(KarlTheSnake.getSnakeParts());
 
                 }
@@ -166,16 +168,16 @@ public class Movement {
 
         //These commands will make the timeline infinite
         timeline.setCycleCount(Animation.INDEFINITE);
-        rightPressed = true;
+        rightPressed.set(true);
         timeline.play();
 
         //Action event: based on user input, it will execute one of the switch statements
         gameScene.setOnKeyPressed(e -> {
 
-            downPressed = false;
-            rightPressed = false;
-            leftPressed = false;
-            upPressed = false;
+            downPressed.set(false);
+            rightPressed.set(false);
+            leftPressed.set(false);
+            upPressed.set(false);
 
             switch (e.getCode()) {
 
@@ -184,57 +186,57 @@ public class Movement {
                 // E.g.: going up if they're already moving down
                 case UP -> {
 
-                    if (movementDown) {
-                        upPressed = false;
-                        downPressed = true;
+                    if (movementDown.get()) {
+                        upPressed.set(false);
+                        downPressed.set(true);
 
                     } else {
-                        upPressed = true;
+                        upPressed.set(true);
                     }
                 }
 
                 case DOWN -> {
-                    if (movementUp) {
-                        downPressed = false;
-                        upPressed = true;
+                    if (movementUp.get()) {
+                        downPressed.set(false);
+                        upPressed.set(true);
 
                     } else {
-                        downPressed = true;
+                        downPressed.set(true);
                     }
                 }
 
                 case RIGHT -> {
-                    if (movementLeft) {
-                        rightPressed = false;
-                        leftPressed = true;
+                    if (movementLeft.get()) {
+                        rightPressed.set(false);
+                        leftPressed.set(true);
 
                     } else {
-                        rightPressed = true;
+                        rightPressed.set(true);
                     }
                 }
 
                 case LEFT -> {
-                    if (movementRight) {
-                        leftPressed = false;
-                        rightPressed = true;
+                    if (movementRight.get()) {
+                        leftPressed.set(false);
+                        rightPressed.set(true);
 
                     } else {
-                        leftPressed = true;
+                        leftPressed.set(true);
                     }
                 }
 
                 default -> {
-                    if (movementUp) {
-                        upPressed = true;
+                    if (movementUp.get()) {
+                        upPressed.set(true);
 
-                    } else if (movementDown) {
-                        downPressed = true;
+                    } else if (movementDown.get()) {
+                        downPressed.set(true);
 
-                    } else if (movementRight) {
-                        rightPressed = true;
+                    } else if (movementRight.get()) {
+                        rightPressed.set(true);
 
                     } else {
-                        leftPressed = true;
+                        leftPressed.set(true);
                     }
                 }
             }
@@ -303,10 +305,10 @@ public class Movement {
         scoreBoard.checkScore(this.KarlTheSnake.getCounter());
 
         // Setting all movement booleans to 'false', to prevent issues in the next game
-        downPressed = false;
-        rightPressed = false;
-        leftPressed = false;
-        upPressed = false;
+        downPressed.set(false);
+        rightPressed.set(false);
+        leftPressed.set(false);
+        upPressed.set(false);
 
         //Calling the death method to display the death scene
         Death.displayDeathScene(gameWindow);

@@ -1,7 +1,19 @@
 Karl,76
 Emma,62
+<Username>,43
+orm,40
+Cho'gath,35
 Emma,25
 Klara,24
+null,16
 karl,8
 karl,7
-Lance Stroll,0
+Anna Skeppstedt,2
+Anna Skeppstedt,1
+Cho'gath,1
+Cho'gath,1
+orm,0
+orm,0
+Cho'gath,0
+Cho'gath,0
+Lance Stroll,-1

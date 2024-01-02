@@ -6,11 +6,10 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
 import java.util.ArrayList;
 
 public class ScoreBoardScreen {
-    private ScoreBoard scoreBoard;
+    private final ScoreBoard scoreBoard;
 
 
     public ScoreBoardScreen() {
@@ -42,9 +41,6 @@ public class ScoreBoardScreen {
 
         vboxLayout.getChildren().add(menuButton);
         vboxLayout.setAlignment(Pos.CENTER);
-
-
-
 
         Scene bored = new Scene(vboxLayout,Background.SCENE_LENGTH, Background.SCENE_LENGTH);
         gameWindow.setScene(bored);
