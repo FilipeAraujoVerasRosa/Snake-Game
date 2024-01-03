@@ -16,14 +16,14 @@ public class Snake {
 
     //The increment will ensure that the snake doesn't spawn on itself
     private int increment;
-    private Background background;
+    private GameBackground background;
 
     //This attributes will count the amount of food that the snake eats
     private int counter;
 
     //Constructor
     public Snake() {
-        this.background = new Background();
+        this.background = new GameBackground();
         this.snakeParts = new ArrayList<>();
         this.snakeHead = new SnakePart();
         this.snakeParts.add(snakeHead);
@@ -105,7 +105,7 @@ public class Snake {
         anchor.getChildren().add(newSnakePart);
 
         //Removes the previous food item
-        gc.clearRect(Food.foodX, Food.foodY, Background.SQUARE_LENGTH, Background.SQUARE_LENGTH);
+        gc.clearRect(Food.foodX, Food.foodY, GameBackground.SQUARE_LENGTH, GameBackground.SQUARE_LENGTH);
 
         //Considering that the previous command also clears the background,
         // we need to use this command to repaint it

@@ -8,13 +8,13 @@ public class SnakePart extends Rectangle {
     public SnakePart() {
 
         //Creating a square that has the 20x20 size
-        super(Background.SQUARE_LENGTH, Background.SQUARE_LENGTH);
+        super(GameBackground.SQUARE_LENGTH, GameBackground.SQUARE_LENGTH);
 
         // Places the snake the x-axis we decided would be best (x = 60)
-        setTranslateX(3 * Background.SQUARE_LENGTH);
+        setTranslateX(3 * GameBackground.SQUARE_LENGTH);
 
         // Places the snake in the middle of the scene in the y-axis
-        setTranslateY(Background.SCENE_LENGTH / 2f );
+        setTranslateY(GameBackground.SCENE_LENGTH / 2f );
 
     }
 }

@@ -8,12 +8,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 //This class is responsible for the Menu Scene in our game
-public class Menu  {
+public class MenuScene {
 
     //Method to display the Menu scene in our stage
     public static void DisplayMenu(Stage gameWindow) {
@@ -23,7 +22,7 @@ public class Menu  {
 
         //Window commands ----------------------------------------------------------------------------------------------
         //Creating the Scoreboard
-        ScoreboardScreen scoreBoardScreen = new ScoreboardScreen();
+        ScoreboardScene scoreBoardScreen = new ScoreboardScene();
 
         // Adds a name to our window
         gameWindow.setTitle("Snake Game");
@@ -84,7 +83,7 @@ public class Menu  {
         stackPane.getChildren().addAll(imageView,vboxLayout);
 
         //Creating a new scene and adding the stack pane to it
-        Scene menuScene = new Scene(stackPane, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        Scene menuScene = new Scene(stackPane, GameBackground.SCENE_LENGTH, GameBackground.SCENE_LENGTH);
 
         //These last commands will add our scene to the stage and then display it
         gameWindow.setScene(menuScene);

@@ -13,7 +13,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-public class Death {
+public class DeathScene {
 
     // This class is responsible for creating the Death Scene
     public static void displayDeathScene(Stage gameWindow){
@@ -62,7 +62,7 @@ public class Death {
         Button menuButton = new Button("Menu");
         menuButton.setMaxWidth(150);
         menuButton.setFont(fontObject);
-        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
+        menuButton.setOnAction(e -> MenuScene.DisplayMenu(gameWindow));
 
         // Adding the elements, already organized, in the layout
         vboxLayout.getChildren().addAll(gameOverText, playAgainButton, menuButton);
@@ -71,7 +71,7 @@ public class Death {
         stackPane.getChildren().addAll(imageView,vboxLayout);
 
         //Creating a new scene and adding the stack pane to it
-        Scene replay = new Scene(stackPane, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        Scene replay = new Scene(stackPane, GameBackground.SCENE_LENGTH, GameBackground.SCENE_LENGTH);
 
         //These last commands will add our scene to the stage
         // Here, we won't have the show method, because that is required only once in the application

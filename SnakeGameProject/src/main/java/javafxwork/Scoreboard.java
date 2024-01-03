@@ -118,7 +118,7 @@ public class Scoreboard {
             //In case the new score is higher, then we call the
             // updateHighScore method
             if (newScore >= currentScore) {
-                entries.add(i, new ScoreboardEntry(StartScreen.username,newScore));
+                entries.add(i, new ScoreboardEntry(StartScene.username,newScore));
                 updateHighScores();
                 break;
             }

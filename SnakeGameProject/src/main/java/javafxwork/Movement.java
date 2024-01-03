@@ -40,7 +40,7 @@ public class Movement {
 
     // Global variables that we'll use in this class
     public static Timeline timeline;
-    public static int distance = Background.SQUARE_LENGTH;
+    public static int distance = GameBackground.SQUARE_LENGTH;
 
     //Constructor
     Movement (Snake snake) {
@@ -66,7 +66,7 @@ public class Movement {
         }
 
         //Commands to add the score feedback
-        score.setX(185);
+        score.setX(200);
         score.setY(19);
         Font scoreFont = new Font(20);
         score.setFont(scoreFont);
@@ -251,9 +251,9 @@ public class Movement {
     public void collision (Stage gameWindow, AnchorPane anchor, GraphicsContext gc) {
 
         // If statement that checks if the snake is inside the wall
-        if (KarlTheSnake.getSnakeHead().getTranslateX() >= Background.SCENE_LENGTH - Background.SQUARE_LENGTH
+        if (KarlTheSnake.getSnakeHead().getTranslateX() >= GameBackground.SCENE_LENGTH - GameBackground.SQUARE_LENGTH
            || KarlTheSnake.getSnakeHead().getTranslateX() <= 0
-           || KarlTheSnake.getSnakeHead().getTranslateY() >= Background.SCENE_LENGTH - Background.SQUARE_LENGTH
+           || KarlTheSnake.getSnakeHead().getTranslateY() >= GameBackground.SCENE_LENGTH - GameBackground.SQUARE_LENGTH
            || KarlTheSnake.getSnakeHead().getTranslateY() <= 0) {
 
             //In case, it is outside the wall. Then we:
@@ -315,7 +315,7 @@ public class Movement {
         upPressed.set(false);
 
         //Calling the death method to display the death scene
-        Death.displayDeathScene(gameWindow);
+        DeathScene.displayDeathScene(gameWindow);
     }
 
     public void bodyMove(ArrayList<SnakePart> snakeBodyList){

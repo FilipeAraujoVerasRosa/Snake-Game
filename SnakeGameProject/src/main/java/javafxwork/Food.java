@@ -9,7 +9,7 @@ public class Food {
     // Global variables that will define the food coordinates
     public static int foodX;
     public static int foodY;
-    public static final int SQUARE_LENGTH = Background.SCENE_LENGTH/Background.ROWS;
+    public static final int SQUARE_LENGTH = GameBackground.SCENE_LENGTH/ GameBackground.ROWS;
 
     public static int generateCoordinates() {
 
@@ -17,7 +17,7 @@ public class Food {
 
         //Math.random will create a random double from 0 to 1
         //Multiplying by the rows, will make the range from 0 to 20
-        int randomNum = (int) (Math.random() * Background.ROWS);
+        int randomNum = (int) (Math.random() * GameBackground.ROWS);
 
         //The if statement will ensure that the coordinates are within our desired range
         if(randomNum > 0 && randomNum < SQUARE_LENGTH - 1) {

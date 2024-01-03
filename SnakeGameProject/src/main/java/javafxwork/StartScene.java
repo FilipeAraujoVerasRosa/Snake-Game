@@ -15,7 +15,7 @@ import javafx.stage.Stage;
 
 //This class is responsible for creating the game stage
 // and the starting scene of our game
-public class StartScreen extends Application {
+public class StartScene extends Application {
 
     //Global variable. In this case it is global
     // because we use it in other classes such as
@@ -74,7 +74,7 @@ public class StartScreen extends Application {
         //Setting the menu button size and font
         menuButton.setMaxWidth(150);
         menuButton.setFont(fontObject);
-        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
+        menuButton.setOnAction(e -> MenuScene.DisplayMenu(gameWindow));
 
         //Creating the enter name button
         Button enterNameButton = new Button("Submit username");
@@ -104,7 +104,7 @@ public class StartScreen extends Application {
         stackPane.getChildren().addAll(imageView,vboxLayout);
 
         //Creating a new scene and adding the stack pane to it
-        Scene startScene = new Scene(stackPane,Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        Scene startScene = new Scene(stackPane, GameBackground.SCENE_LENGTH, GameBackground.SCENE_LENGTH);
 
         //Adding the scene to the stage and showing it to the player
         gameWindow.setScene(startScene);

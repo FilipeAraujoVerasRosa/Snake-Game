@@ -3,7 +3,7 @@ package javafxwork;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-public class Background {
+public class GameBackground {
 
     // Bellow we have the constants used to create our checkered background
     public static final int SCENE_LENGTH = 400; // Defines the size of our scene
@@ -12,7 +12,7 @@ public class Background {
     public static final int SQUARE_LENGTH = SCENE_LENGTH / ROWS; // Creates the size of the squares in the scene
 
     //Constructor
-    Background() {}
+    GameBackground() {}
 
     //Method to draw the Background in the Canvas
     public void drawBackground(GraphicsContext gc) {

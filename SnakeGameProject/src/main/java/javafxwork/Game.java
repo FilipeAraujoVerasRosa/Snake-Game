@@ -20,7 +20,7 @@ public class Game {
 
         // Canvas is a 2D environment that we use to create our Graphic Interface.
         // It is practically an image that we draw upon with the Graphics Context
-        Canvas canvas = new Canvas(Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        Canvas canvas = new Canvas(GameBackground.SCENE_LENGTH, GameBackground.SCENE_LENGTH);
 
         // The graphics context is a class used to draw on the Canvas, which is what we use to have our Graphic Interface
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -34,7 +34,7 @@ public class Game {
         anchorPane.getChildren().add(canvas);
 
         // Creating a new scene with the anchor layout and with specific measures (Scene length)
-        Scene gameScene = new Scene(anchorPane, Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        Scene gameScene = new Scene(anchorPane, GameBackground.SCENE_LENGTH, GameBackground.SCENE_LENGTH);
 
         //This method ensure that the methods have single responsibilities
         runGame(gameWindow, gameScene, anchorPane, gc);
@@ -47,7 +47,7 @@ public class Game {
     public static void runGame(Stage window, Scene game, AnchorPane anchor, GraphicsContext gc) {
         Snake snake = new Snake();
         Movement movement = new Movement(snake);
-        Background background = new Background();
+        GameBackground background = new GameBackground();
 
         // Calling the draw method from Background class, so that we can add it to our Graphic Interface
         background.drawBackground(gc);

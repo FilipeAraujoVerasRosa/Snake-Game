@@ -7,17 +7,18 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import java.util.ArrayList;
 
 //This class is responsible for display the scoreboard screen
-public class ScoreboardScreen {
+public class ScoreboardScene {
     //Attributes
     private final Scoreboard scoreBoard;
 
     //Constructor
-    public ScoreboardScreen() {
+    public ScoreboardScene() {
         scoreBoard = new Scoreboard();
     }
 
@@ -46,13 +47,13 @@ public class ScoreboardScreen {
 
         //Creating a header for the scoreboard
         Text header = new Text(0,200,"Scoreboard - Top 5 scores");
-        header.setStyle("-fx-font-size: 25");
+        header.setStyle("-fx-font-size: 20");
 
         //Adding the header to the layout
         vboxLayout.getChildren().addAll(header);
 
         int y = 50;
-        for (int i = 0; i < 6; i++){
+        for (int i = 0; i < 5; i++){
             Text score = new Text (y, 200, scoresArrayList.get(i).toString());
             score.setStyle("-fx-font-size: 20");
             y += 50;
@@ -63,7 +64,14 @@ public class ScoreboardScreen {
 
         //Creating a Menu button, so the user can go out of the leaderboard screen
         Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> Menu.DisplayMenu(gameWindow));
+
+        //Setting the menu button size and font
+        Font fontObject = new Font("TimesNewRoman",20);
+        menuButton.setFont(fontObject);
+        menuButton.setMaxWidth(150);
+
+        //Menu button action
+        menuButton.setOnAction(e -> MenuScene.DisplayMenu(gameWindow));
 
         //Adding the Menu button to the layout
         vboxLayout.getChildren().addAll(menuButton);
@@ -72,7 +80,7 @@ public class ScoreboardScreen {
         stackPane.getChildren().addAll(imageView,vboxLayout);
 
         //Creating the scene and adding the layout
-        Scene scoreboardScene = new Scene(stackPane,Background.SCENE_LENGTH, Background.SCENE_LENGTH);
+        Scene scoreboardScene = new Scene(stackPane, GameBackground.SCENE_LENGTH, GameBackground.SCENE_LENGTH);
 
         //Adding the scene to our stage
         gameWindow.setScene(scoreboardScene);
