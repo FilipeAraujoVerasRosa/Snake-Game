@@ -2,14 +2,14 @@ package javafxwork;
 
 //This class is responsible to retain the information from the users
 //The information will be used later in the Scoreboard
-public class ScoreboardEntry {
+public class LeaderboardEntry {
 
     //Attributes
     private final String name;
     private final int score;
 
     //Constructor
-    public ScoreboardEntry(String name, int score) {
+    public LeaderboardEntry(String name, int score) {
         this.name = name;
         this.score = score;
     }

@@ -36,7 +36,7 @@ public class Movement {
     private final BooleanProperty  movementLeft;
     private final BooleanProperty movementRight;
     private final Text score;
-    private final Scoreboard scoreBoard;
+    private final Leaderboard scoreBoard;
 
     // Global variables that we'll use in this class
     public static Timeline timeline;
@@ -56,7 +56,7 @@ public class Movement {
         this.movementRight = new SimpleBooleanProperty();
 
         this.score = new Text("0");
-        this.scoreBoard = new Scoreboard();
+        this.scoreBoard = new Leaderboard();
     }
     public void moveTheSnake(Stage gameWindow, Scene gameScene, AnchorPane anchorPane, GraphicsContext gc) {
 

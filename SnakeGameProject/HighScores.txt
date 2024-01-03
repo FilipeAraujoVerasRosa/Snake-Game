@@ -5,7 +5,9 @@ Klara,24
 Julia,12
 karl,8
 karl,7
+null,5
 Julia,5
+null,4
 Anna Skeppstedt,2
 Anna Skeppstedt,1
 Lance Stroll,-1

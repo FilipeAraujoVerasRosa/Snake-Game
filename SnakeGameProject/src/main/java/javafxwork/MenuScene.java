@@ -22,7 +22,7 @@ public class MenuScene {
 
         //Window commands ----------------------------------------------------------------------------------------------
         //Creating the Scoreboard
-        ScoreboardScene scoreBoardScreen = new ScoreboardScene();
+        LeaderboardScene scoreBoardScreen = new LeaderboardScene();
 
         // Adds a name to our window
         gameWindow.setTitle("Snake Game");
@@ -51,7 +51,7 @@ public class MenuScene {
 
         //Adding the scoreboard button
         // which will lead the user to the scoreboard
-        Button scoreboardButton = new Button("Scoreboard");
+        Button scoreboardButton = new Button("Leaderboard");
         scoreboardButton.setMaxWidth(150);
         scoreboardButton.setStyle("-fx-font-size: 20 TimesNewRoman");
 

@@ -5,13 +5,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class Scoreboard {
+public class Leaderboard {
 
     //Attributes
-    private final ArrayList<ScoreboardEntry> entries;
+    private final ArrayList<LeaderboardEntry> entries;
 
     //Constructor
-    Scoreboard() {
+    Leaderboard() {
         //Initializing the entry arraylist
         // and calling the fillScores method, which
         //will add the scores
@@ -21,7 +21,7 @@ public class Scoreboard {
 
     }
 
-    public ArrayList<ScoreboardEntry> getEntries() {
+    public ArrayList<LeaderboardEntry> getEntries() {
         return this.entries;
     }
 
@@ -31,7 +31,7 @@ public class Scoreboard {
         try {
             FileWriter fileWriter = new FileWriter("HighScores.txt");
 
-            for (ScoreboardEntry entry : entries) {
+            for (LeaderboardEntry entry : entries) {
                 String name = entry.getName();
                 int score = entry.getScore();
 
@@ -98,7 +98,7 @@ public class Scoreboard {
                 int intScore = Integer.parseInt(NameAndScore[1]);
 
                 //Creates a new scoreboard entry object with the name and the int score
-                entries.add(new ScoreboardEntry(NameAndScore[0],intScore));
+                entries.add(new LeaderboardEntry(NameAndScore[0],intScore));
 
             }
         }
@@ -118,7 +118,7 @@ public class Scoreboard {
             //In case the new score is higher, then we call the
             // updateHighScore method
             if (newScore >= currentScore) {
-                entries.add(i, new ScoreboardEntry(StartScene.username,newScore));
+                entries.add(i, new LeaderboardEntry(StartScene.username,newScore));
                 updateHighScores();
                 break;
             }

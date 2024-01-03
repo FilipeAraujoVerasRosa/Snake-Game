@@ -13,13 +13,13 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 
 //This class is responsible for display the scoreboard screen
-public class ScoreboardScene {
+public class LeaderboardScene {
     //Attributes
-    private final Scoreboard scoreBoard;
+    private final Leaderboard scoreBoard;
 
     //Constructor
-    public ScoreboardScene() {
-        scoreBoard = new Scoreboard();
+    public LeaderboardScene() {
+        scoreBoard = new Leaderboard();
     }
 
     public void displayScoreboard(Stage gameWindow) {
@@ -43,10 +43,10 @@ public class ScoreboardScene {
         vboxLayout.setAlignment(Pos.CENTER);
 
         //ArrayList to avoid redundancy and wet code
-        ArrayList<ScoreboardEntry> scoresArrayList = scoreBoard.getEntries();
+        ArrayList<LeaderboardEntry> scoresArrayList = scoreBoard.getEntries();
 
         //Creating a header for the scoreboard
-        Text header = new Text(0,200,"Scoreboard - Top 5 scores");
+        Text header = new Text(0,200,"Leaderboard: top 5 scores");
         header.setStyle("-fx-font-size: 20");
 
         //Adding the header to the layout

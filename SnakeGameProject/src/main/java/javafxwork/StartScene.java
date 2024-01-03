@@ -110,10 +110,4 @@ public class StartScene extends Application {
         gameWindow.setScene(startScene);
         gameWindow.show();
     }
-
-    //This method is required so that we can create a Jar file, and consequently, make an exe. file
-    public static void main(String []args) {
-        launch(args);
-    }
-
 }
