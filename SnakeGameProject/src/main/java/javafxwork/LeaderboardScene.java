@@ -7,7 +7,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import java.util.ArrayList;
@@ -47,7 +49,9 @@ public class LeaderboardScene {
 
         //Creating a header for the scoreboard
         Text header = new Text(0,200,"Leaderboard: top 5 scores");
-        header.setStyle("-fx-font-size: 20");
+
+        //Defining font and size
+        header.setFont(Font.font("Georgia", FontWeight.BOLD, 20));
 
         //Adding the header to the layout
         vboxLayout.getChildren().addAll(header);
@@ -55,8 +59,9 @@ public class LeaderboardScene {
         int y = 50;
         for (int i = 0; i < 5; i++){
             Text score = new Text (y, 200, scoresArrayList.get(i).toString());
-            score.setStyle("-fx-font-size: 20");
+            score.setFont(Font.font("Georgia", 20));
             y += 50;
+
             //Adding the scores to the layout
             vboxLayout.getChildren().addAll(score);
 
@@ -65,10 +70,13 @@ public class LeaderboardScene {
         //Creating a Menu button, so the user can go out of the leaderboard screen
         Button menuButton = new Button("Menu");
 
-        //Setting the menu button size and font
-        Font fontObject = new Font("TimesNewRoman",20);
-        menuButton.setFont(fontObject);
+        //Setting the size of the button
         menuButton.setMaxWidth(150);
+        menuButton.setMinHeight(50);
+
+        //Setting the menu button font, size and color
+        menuButton.setTextFill(Color.BLACK);
+        menuButton.setFont(Font.font("Georgia", 20));
 
         //Menu button action
         menuButton.setOnAction(e -> MenuScene.DisplayMenu(gameWindow));

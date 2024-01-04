@@ -82,7 +82,6 @@ public class Snake {
     public void snakeGrowing(AnchorPane anchor, GraphicsContext gc) {
         //Commands for the counter
         counter++;
-        System.out.println(counter); // testing so counter works
 
         //Variables used for the location of the new body part
         int snakeSize = snakeParts.size() - 1;

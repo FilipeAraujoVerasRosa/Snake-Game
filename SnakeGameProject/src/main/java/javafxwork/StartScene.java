@@ -9,7 +9,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -59,21 +61,29 @@ public class StartScene extends Application {
         VBox vboxLayout = new VBox(20);
         vboxLayout.setAlignment(Pos.CENTER);
 
-        //Creating a text field to prompt the user
-        TextField usernameTextField = new TextField("<Username>");
-
-        //Setting the username text field font and alignment
-        usernameTextField.setStyle("-fx-font-size: 20");
-        usernameTextField.setMaxWidth(150);
 
         //Feedback text for the user
         Text textFieldText = new Text("Enter your Username");
-        textFieldText.setStyle("-fx-font-size: 20");
+        textFieldText.setFont(Font.font("Georgia", FontWeight.BOLD, 15));
+
+
+        //Creating a text field to prompt the user
+        TextField usernameTextField = new TextField("<Username>");
+
+        //Setting the username text field font, size and alignment
+        usernameTextField.setMaxWidth(150);
+        usernameTextField.setFont(Font.font("Georgia", 15));
+        usernameTextField.setAlignment(Pos.CENTER);
 
 
         //Creating the enter name button
         Button enterNameButton = new Button("Submit username");
+
+        //Font, size and color commands
         enterNameButton.setMaxWidth(150);
+        enterNameButton.setTextFill(Color.BLACK);
+        enterNameButton.setFont(Font.font("Georgia", 15));
+
 
         //Action course for enterName button
         enterNameButton.setOnAction (e -> {
@@ -98,12 +108,14 @@ public class StartScene extends Application {
             }
         });
 
+
         // Creating the Menu button
         Button menuButton = new Button("Menu");
 
-        //Setting the menu button size and font
+        //Setting the menu button font, size and color
+        menuButton.setTextFill(Color.BLACK);
         menuButton.setMaxWidth(150);
-        menuButton.setStyle("-fx-font-size: 20");
+        menuButton.setFont(Font.font("Georgia", 15));
 
         //Menu action
         menuButton.setOnAction(e -> {

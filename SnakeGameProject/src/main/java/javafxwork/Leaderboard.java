@@ -5,6 +5,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
+//This class is responsible for reading the high scores
+// and adding them to the leaderboard
 public class Leaderboard {
 
     //Attributes
@@ -45,7 +47,11 @@ public class Leaderboard {
             fileWriter.close();
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+
+            //This command will print the throwable
+            // with details of the error, such as
+            // the line number and the class where it happened
+            e.printStackTrace();
         }
     }
 
@@ -76,8 +82,7 @@ public class Leaderboard {
             fileReader.close();
 
         } catch (IOException e) {
-
-            throw new RuntimeException(e);
+            e.printStackTrace();
 
         }
         return scores;

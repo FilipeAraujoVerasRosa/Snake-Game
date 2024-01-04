@@ -8,6 +8,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -46,30 +48,36 @@ public class MenuScene {
         Text startText = new Text("Press button to start game");
 
         //Sets the start text's font and size
-        startText.setStyle("-fx-font: 20 TimesNewRoman");
-        startText.setFill(Color.BLACK);
+        startText.setFont(Font.font("Georgia", FontWeight.BOLD, 20));
 
         //Adding the scoreboard button
         // which will lead the user to the scoreboard
-        Button scoreboardButton = new Button("Leaderboard");
-        scoreboardButton.setMaxWidth(150);
-        scoreboardButton.setStyle("-fx-font-size: 20 TimesNewRoman");
+        Button leaderboardButton = new Button("Leaderboard");
+
+        //Defining the size of the button
+        leaderboardButton.setMaxWidth(150);
+        leaderboardButton.setMinHeight(50);
+
+        //Setting the font, size and color
+        leaderboardButton.setTextFill(Color.BLACK);
+        leaderboardButton.setFont(Font.font("Georgia", 20));
 
         //Action course for scoreboard button
-        scoreboardButton.setOnAction(e-> scoreBoardScreen.displayScoreboard(gameWindow));
+        leaderboardButton.setOnAction(e-> scoreBoardScreen.displayScoreboard(gameWindow));
 
         // Creates the play button,
         // which will be used to change to the actual game screen
         Button playButton = new Button("Play game");
-        playButton.setMaxWidth(150);
 
         //Defines the color of the text of the button
         playButton.setTextFill(Color.BLACK);
 
+        //Defining the size of the button
+        playButton.setMaxWidth(150);
+        playButton.setMinHeight(50);
+
         //Defining the font size
-        playButton.setStyle("-fx-font-size: 20 TimesNewRoman");
-//        Font fontObject = new Font("CourierNew",20);
-//        playButton.setFont(fontObject);
+        playButton.setFont(Font.font("Georgia", 25));
 
         // Command to establish the action course
         // After clicking on it, the button will call the display method from the Game class
@@ -77,7 +85,7 @@ public class MenuScene {
         playButton.setOnAction(e-> Game.displayGame(gameWindow));
 
         //Adding the elements to the Layout
-        vboxLayout.getChildren().addAll(startText, playButton, scoreboardButton);
+        vboxLayout.getChildren().addAll(startText, playButton, leaderboardButton);
 
         //Adding the elements on top of the background
         stackPane.getChildren().addAll(imageView,vboxLayout);

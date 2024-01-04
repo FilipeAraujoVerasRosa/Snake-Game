@@ -10,12 +10,12 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+// This class is responsible for creating the Death Scene
 public class DeathScene {
-
-    // This class is responsible for creating the Death Scene
     public static void displayDeathScene(Stage gameWindow){
 
         //Background commands ------------------------------------------------------------------------------------------
@@ -37,14 +37,19 @@ public class DeathScene {
         Text gameOverText = new Text("GAME OVER");
 
         // Sets the text's font, size and color
-        Font fontObject = new Font("TimesNewRoman",20);
-        gameOverText.setFont(fontObject);
+        gameOverText.setFont(Font.font("Georgia", FontWeight.BOLD, 20));
         gameOverText.setFill(Color.RED);
 
         // Creates a button with text, which will be used to change to the new game screen
         Button playAgainButton = new Button("Play again");
+
+        //Defining the size of the button
         playAgainButton.setMaxWidth(150);
-        playAgainButton.setFont(fontObject);
+        playAgainButton.setMinHeight(50);
+
+        //Font, size and color commands
+        playAgainButton.setTextFill(Color.BLACK);
+        playAgainButton.setFont(Font.font("Georgia", 20));
 
         // Command to define what happens when the player clicks on the button
         // Firstly, the boolean "gameOver" will reset to the 'false' value, so that
@@ -60,8 +65,16 @@ public class DeathScene {
 
         //Creating a menu button, so that the user has more choices in the game
         Button menuButton = new Button("Menu");
+
+        //Defining the size of the button
         menuButton.setMaxWidth(150);
-        menuButton.setFont(fontObject);
+        menuButton.setMinHeight(50);
+
+        //Font, size and color commands
+        menuButton.setTextFill(Color.BLACK);
+        menuButton.setFont(Font.font("Georgia", 20));
+
+        //Action course for menu button
         menuButton.setOnAction(e -> MenuScene.DisplayMenu(gameWindow));
 
         // Adding the elements, already organized, in the layout
