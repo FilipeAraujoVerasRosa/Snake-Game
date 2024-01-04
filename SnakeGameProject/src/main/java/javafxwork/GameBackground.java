@@ -3,6 +3,9 @@ package javafxwork;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+//This class is responsible for creating the background in the actual game
+//It is inspired from a Github project: https://github.com/mahmoudhamwi/Snake
+//We did some changes on it, so that it could better fit our desired design
 public class GameBackground {
 
     // Bellow we have the constants used to create our checkered background
@@ -15,7 +18,7 @@ public class GameBackground {
     GameBackground() {}
 
     //Method to draw the Background in the Canvas
-    public void drawBackground(GraphicsContext gc) {
+    public void drawGameBackground(GraphicsContext gc) {
 
         // For loops that will go through every row and column.
         // This ensures that we will cover every square in our background

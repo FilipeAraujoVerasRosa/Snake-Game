@@ -63,18 +63,13 @@ public class StartScene extends Application {
         TextField usernameTextField = new TextField("<Username>");
 
         //Setting the username text field font and alignment
-        Font fontObject = new Font("TimesNewRoman",20);
-        usernameTextField.setFont(fontObject);
+        usernameTextField.setStyle("-fx-font-size: 20");
         usernameTextField.setMaxWidth(150);
+
+        //Feedback text for the user
         Text textFieldText = new Text("Enter your Username");
+        textFieldText.setStyle("-fx-font-size: 20");
 
-        // Creating the Menu button
-        Button menuButton = new Button("Menu");
-
-        //Setting the menu button size and font
-        menuButton.setMaxWidth(150);
-        menuButton.setFont(fontObject);
-        menuButton.setOnAction(e -> MenuScene.DisplayMenu(gameWindow));
 
         //Creating the enter name button
         Button enterNameButton = new Button("Submit username");
@@ -82,14 +77,45 @@ public class StartScene extends Application {
 
         //Action course for enterName button
         enterNameButton.setOnAction (e -> {
+            String enteredUsername = usernameTextField.getText();
 
-            //Preventing the user to add names with commas
-            if (usernameTextField.getText().contains(",")) {
+            //Preventing the user to add invalid usernames
+            if (enteredUsername.contains(",")) {
                 textFieldText.setText("Commas are prohibited in Usernames");
+
+            } else if (enteredUsername.isEmpty() || enteredUsername.isBlank()) {
+                textFieldText.setText("Username can not be empty");
+
+            } else if (enteredUsername.length() > 15) {
+                textFieldText.setStyle("-fx-font-size: 15");
+                textFieldText.setText("Username can not have more than 15 characters");
+
 
             } else {
                 username = usernameTextField.getText();
                 textFieldText.setText("Your entered Username is: " + username);
+
+            }
+        });
+
+        // Creating the Menu button
+        Button menuButton = new Button("Menu");
+
+        //Setting the menu button size and font
+        menuButton.setMaxWidth(150);
+        menuButton.setStyle("-fx-font-size: 20");
+
+        //Menu action
+        menuButton.setOnAction(e -> {
+
+            //Preventing the user from going to the Menu
+            // if they didn't add a username
+            if (username != null) {
+
+                MenuScene.DisplayMenu(gameWindow);
+
+            } else {
+                textFieldText.setText("Your have not entered a username");
 
             }
         });

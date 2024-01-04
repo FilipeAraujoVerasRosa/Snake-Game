@@ -50,7 +50,7 @@ public class Game {
         GameBackground background = new GameBackground();
 
         // Calling the draw method from Background class, so that we can add it to our Graphic Interface
-        background.drawBackground(gc);
+        background.drawGameBackground(gc);
 
         //Calling the move method that will recognize the snake movement and it's collision
         movement.moveTheSnake(window, game, anchor,gc);

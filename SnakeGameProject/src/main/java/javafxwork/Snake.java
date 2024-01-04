@@ -109,7 +109,7 @@ public class Snake {
 
         //Considering that the previous command also clears the background,
         // we need to use this command to repaint it
-        background.drawBackground(gc);
+        background.drawGameBackground(gc);
 
         //Spawning the new food
         Food.spawnFood(this, gc);

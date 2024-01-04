@@ -65,6 +65,9 @@ public class Food {
 
             for (SnakePart body: snake.getSnakeParts()) {
 
+                //The following if statement was inspired from a Github project
+                //https://github.com/mahmoudhamwi/Snake
+
                 if(body.getTranslateX() == foodX && body.getTranslateY() == foodY) {
                     foodOnSnake = true;
                 }

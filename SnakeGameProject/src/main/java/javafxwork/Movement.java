@@ -22,11 +22,9 @@ public class Movement {
     private final Snake KarlTheSnake;
 
     //Booleans that will be used for our movement.
-    //They were inspired by a code on YouTube.
-    //The difference is that their code uses Boolean Property,
-    // while ours uses primitive booleans.
-    // We chose to change it, because we believe it will be easier
-    // and have less space complexity
+    //They were inspired by a GitHub project:
+    // https://gist.github.com/Da9el00/5f698b3839f00ab3e0f28118edd6c947
+
     private final BooleanProperty upPressed;
     private final BooleanProperty leftPressed;
     private final BooleanProperty downPressed;
@@ -107,7 +105,7 @@ public class Movement {
                     movementRight.set(false);
                     movementLeft.set(false);
                     movementDown.set(false);
-                    bodyMove(KarlTheSnake.getSnakeParts());
+                    moveBody(KarlTheSnake.getSnakeParts());
 
                 }
 
@@ -125,7 +123,7 @@ public class Movement {
                     movementUp.set(false);
                     movementRight.set(false);
                     movementDown.set(false);
-                    bodyMove(KarlTheSnake.getSnakeParts());
+                    moveBody(KarlTheSnake.getSnakeParts());
                 }
 
                 else if (downPressed.get()) {
@@ -141,7 +139,7 @@ public class Movement {
                     movementUp.set(false);
                     movementRight.set(false);
                     movementLeft.set(false);
-                    bodyMove(KarlTheSnake.getSnakeParts());
+                    moveBody(KarlTheSnake.getSnakeParts());
                 }
 
                 else if (rightPressed.get()) {
@@ -157,7 +155,7 @@ public class Movement {
                     movementUp.set(false);
                     movementLeft.set(false);
                     movementDown.set(false);
-                    bodyMove(KarlTheSnake.getSnakeParts());
+                    moveBody(KarlTheSnake.getSnakeParts());
 
                 }
 
@@ -257,7 +255,7 @@ public class Movement {
            || KarlTheSnake.getSnakeHead().getTranslateY() <= 0) {
 
             //In case, it is outside the wall. Then we:
-            PerformDeathRitual(gameWindow);
+            killSnake(gameWindow);
         }
 
         //If statement that checks if the snake is colliding with the food
@@ -286,12 +284,12 @@ public class Movement {
 
             //If statement that checks if the snake is colliding with itself
             if (bodyPositionX == headPositionX && bodyPositionY == headPositionY) {
-                PerformDeathRitual(gameWindow);
+                killSnake(gameWindow);
             }
         }
     }
 
-    public void PerformDeathRitual(Stage gameWindow) {
+    public void killSnake (Stage gameWindow) {
         //Stopping the timeline to avoid having two timelines at the same time
         Game.gameOver = true;
 
@@ -318,7 +316,7 @@ public class Movement {
         DeathScene.displayDeathScene(gameWindow);
     }
 
-    public void bodyMove(ArrayList<SnakePart> snakeBodyList){
+    public void moveBody (ArrayList<SnakePart> snakeBodyList){
 
         //For loop that goes from the end of the list to the first element
         //With this logic, we can make the body parts follow their blocks in front of them,

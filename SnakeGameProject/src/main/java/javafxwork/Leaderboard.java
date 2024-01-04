@@ -12,21 +12,25 @@ public class Leaderboard {
 
     //Constructor
     Leaderboard() {
+
         //Initializing the entry arraylist
         // and calling the fillScores method, which
         //will add the scores
-
         this.entries = new ArrayList<>();
         fillScoresArray();
 
     }
 
+    //Getter method
     public ArrayList<LeaderboardEntry> getEntries() {
         return this.entries;
     }
 
-    public void updateHighScores() {
-        //Method to write the file with the new score
+    private void updateHighScores() {
+        //Method to write the file with the new score.
+        //We made it private to ensure that it has the right encapsulation.
+        //In other words, only the object itself can update the scores,
+        // and no one else
 
         try {
             FileWriter fileWriter = new FileWriter("HighScores.txt");
@@ -45,7 +49,8 @@ public class Leaderboard {
         }
     }
 
-    public String readScoreBoard() { //Reads the entire score board and returns it as a string
+    public String readScoreBoard() {
+        //Reads the entire score board and returns it as a string
 
         String scores = "";
 
@@ -78,7 +83,7 @@ public class Leaderboard {
         return scores;
     }
 
-    public void fillScoresArray() {
+    private void fillScoresArray() {
         //Creates the scoreboards entry's objects
         // and adds them to the Entry ArrayList
         String stringScore = readScoreBoard();
