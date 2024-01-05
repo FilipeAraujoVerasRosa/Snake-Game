@@ -13,11 +13,17 @@ Furthermore, we would like to add that - due to the same misuse of GitLab - some
 
 ## Authors 
 Muhamad Jawad Ahmad - gusahmmud@student.gu.se
+
 Andreas Haataja - gushaatan@student.gu.se
+
 Anna Rebecca Skeppstedt - gusannarsk@student.gu.se
+
 Filipe Rosa - gusrosafi@student.gu.se
+
 Karl Byland -  gusbylaka@student.gu.se
+
 Rebecka Åkerblom -  gusakerre@student.gu.se
+
 Júlia Bonato Antunes -  gusbonaju@student.gu.se
 
 ## Project status
